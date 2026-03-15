@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardio AI — Validated Playbook 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A2744;
+    --deep: #091929;
+    --teal: #44BCF8;
+    --teal-light: #0B8FBF;
+    --coral: #FC4C5C;
+    --gold: #FC8844;
+    --green: #00C97A;
+    --white: #f8f9fa;
+    --muted: #5BB8D4;
+    --card-bg: #0D2E52;
+    --card-deep: #163B61;
+    --border: rgba(68,188,248,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A2744 0%, #0D2E52 50%, #091929 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(68,188,248,0.08) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(68,188,248,0.07) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(252,76,92,0.07) 0%, transparent 40%);
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,180,216,0.1);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 8vw, 96px);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 span {
+    color: var(--teal);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-desc {
+    max-width: 640px;
+    font-size: 18px;
+    color: rgba(248,249,250,0.7);
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ═══════════════════════════════════════════
+     NAV — HORIZONTAL · DYNAMIC
+  ═══════════════════════════════════════════ */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,25,41,0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    height: 52px;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 0;
+    overflow: visible;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--teal);
+    padding-right: 16px;
+    border-right: 1px solid var(--border);
+    margin-right: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    height: 52px;
+  }
+  .nav-logo:hover { opacity: 0.8; }
+
+  /* animated active indicator */
+  .nav-indicator {
+    position: absolute;
+    bottom: 0;
+    height: 2px;
+    background: var(--teal);
+    transition: left 0.25s cubic-bezier(.4,0,.2,1), width 0.25s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+    box-shadow: 0 0 8px rgba(68,188,248,0.5);
+    border-radius: 2px 2px 0 0;
+    z-index: 1;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: visible;
+    position: relative;
+    height: 52px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    /* CRITICAL: must not clip absolute children */
+    clip: unset;
+    clip-path: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+
+  /* each nav dropdown wrapper */
+  .nav-item-dropdown {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    height: 52px;
+  }
+
+  /* the clickable label button */
+  .nav-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 0 10px;
+    white-space: nowrap;
+    transition: color 0.2s;
+    letter-spacing: 0.2px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    height: 52px;
+  }
+  .nav-link-btn:hover { color: var(--white); }
+  .nav-link-btn.active { color: var(--teal); }
+
+  .nav-caret {
+    font-size: 7px;
+    opacity: 0.4;
+    transition: transform 0.22s cubic-bezier(.4,0,.2,1), opacity 0.2s;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .nav-item-dropdown.open .nav-caret {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+
+  /* DROPDOWN PANEL — absolute, anchored to its parent */
+  .nav-sub-menu {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 52px;
+    left: 0;
+    background: #0D2E52;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+    width: 268px;
+    box-shadow: 0 20px 56px rgba(0,0,0,0.55), 0 0 0 1px rgba(68,188,248,0.1);
+    z-index: 9999;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    transform: translateY(-6px) scale(0.98);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  }
+  .nav-sub-menu.open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0s;
+  }
+
+  @keyframes dropIn {
+    from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .nsm-header {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(91,184,212,0.5);
+    padding: 8px 10px 5px;
+  }
+
+  .nsm-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 7px;
+    text-decoration: none;
+    transition: background 0.12s;
+    outline: none;
+  }
+  .nsm-item:hover,
+  .nsm-item:focus { background: rgba(68,188,248,0.1); }
+
+  .nsm-item span {
+    font-size: 15px;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(68,188,248,0.07);
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .nsm-name {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .nsm-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  /* HAMBURGER — mobile only */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 8px;
+    cursor: pointer;
+    margin-left: auto;
+    flex-shrink: 0;
+    background: none;
+    border: none;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--muted);
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s, background 0.2s;
+  }
+  .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--teal); }
+  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--teal); }
+
+  /* MOBILE DRAWER */
+  .nav-mobile-drawer {
+    display: none;
+    position: fixed;
+    top: 52px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(9,25,41,0.98);
+    backdrop-filter: blur(20px);
+    z-index: 998;
+    overflow-y: auto;
+    padding: 16px 20px 40px;
+    animation: slideDown 0.22s ease;
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .nav-mobile-drawer.open { display: block; }
+
+  .mobile-nav-item { border-bottom: 1px solid var(--border); }
+  .mobile-nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 4px;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+  }
+  .mobile-nav-btn.active { color: var(--teal); }
+  .mobile-nav-btn .mobile-caret { font-size: 10px; color: var(--muted); transition: transform 0.2s; }
+  .mobile-nav-btn.expanded .mobile-caret { transform: rotate(180deg); }
+
+  .mobile-sub-links { display: none; padding: 4px 0 12px 8px; flex-direction: column; gap: 2px; }
+  .mobile-sub-links.open { display: flex; }
+  .mobile-sub-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    transition: background 0.12s, color 0.12s;
+  }
+  .mobile-sub-link:hover { background: rgba(68,188,248,0.08); color: var(--white); }
+
+  /* RESOURCES DROPDOWN */
+  .nav-resources {
+    flex-shrink: 0;
+    margin-left: 6px;
+    padding-left: 10px;
+    border-left: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    height: 52px;
+    position: relative;
+  }
+  .resources-dropdown { position: relative; }
+  .resources-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(68,188,248,0.12);
+    border: 1px solid rgba(68,188,248,0.3);
+    color: var(--teal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .resources-btn:hover { background: rgba(68,188,248,0.2); border-color: var(--teal); }
+  .resources-btn svg { transition: transform 0.3s; }
+  .resources-btn.open svg { transform: rotate(180deg); }
+
+  .resources-menu {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 52px;
+    background: #0D2E52;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 8px;
+    width: 280px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(68,188,248,0.1);
+    z-index: 9999;
+    max-height: 80vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    transform: translateY(-6px) scale(0.98);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+  }
+  .resources-menu.open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0s;
+  }
+
+  .resources-group-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(91,184,212,0.5);
+    padding: 10px 12px 6px;
+  }
+  .resource-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.12s;
+    cursor: pointer;
+    outline: none;
+  }
+  .resource-item:hover,
+  .resource-item:focus { background: rgba(68,188,248,0.08); }
+  .resource-icon {
+    font-size: 18px;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(68,188,248,0.08);
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .resource-name { font-size: 13px; font-weight: 500; color: var(--white); line-height: 1.3; }
+  .resource-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .nav-links, .nav-resources { display: none; }
+    .nav-hamburger { display: flex; }
+    .nav-indicator { display: none; }
+  }
+  @media (min-width: 901px) {
+    .nav-hamburger { display: none !important; }
+    .nav-mobile-drawer { display: none !important; }
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+
+  .section-desc {
+    font-size: 17px;
+    color: rgba(248,249,250,0.65);
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0;
+  }
+
+  /* CARDS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    transition: border-color 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .card:hover {
+    border-color: rgba(0,180,216,0.4);
+    transform: translateY(-4px);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .card-tag {
+    display: inline-block;
+    background: rgba(0,180,216,0.1);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  /* MILESTONE TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--teal), rgba(0,180,216,0.1));
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -36px;
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 3px solid var(--navy);
+    box-shadow: 0 0 12px rgba(0,180,216,0.5);
+  }
+
+  .timeline-phase {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+
+  .timeline-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .timeline-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 600px;
+  }
+
+  /* METRICS TABLE */
+  .metrics-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .metrics-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: left;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .metrics-table td {
+    padding: 20px;
+    border-bottom: 1px solid rgba(0,180,216,0.08);
+    vertical-align: top;
+  }
+
+  .metrics-table tr:hover td {
+    background: rgba(0,180,216,0.04);
+  }
+
+  .metrics-table .highlight {
+    color: var(--teal);
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* FINANCIAL GRID */
+  .fin-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .fin-cell {
+    background: var(--card-bg);
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .fin-cell.header {
+    background: var(--deep);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    padding: 16px 20px;
+  }
+
+  .fin-cell .year {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .fin-cell .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .fin-cell .sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* TEAM GRID */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .team-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s;
+  }
+
+  .team-card:hover {
+    border-color: rgba(0,180,216,0.4);
+    transform: translateY(-4px);
+  }
+
+  .team-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), rgba(0,180,216,0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+
+  .team-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .team-role {
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .team-bio {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* TRACTION BOXES */
+  .traction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 60px;
+  }
+
+  .traction-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .traction-box::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  }
+
+  .traction-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--teal);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .traction-label {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* COMPETITOR TABLE */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .comp-table th {
+    background: var(--deep);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .comp-table th:first-child { text-align: left; }
+
+  .comp-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(0,180,216,0.06);
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .comp-table td:first-child {
+    text-align: left;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .comp-table tr.us td {
+    background: rgba(0,180,216,0.06);
+    color: var(--teal);
+    font-weight: 600;
+  }
+
+  .comp-table tr.us td:first-child {
+    color: var(--teal);
+  }
+
+  .yes { color: #4ade80 !important; font-weight: 600; }
+  .no { color: rgba(248,249,250,0.25) !important; }
+  .partial { color: var(--gold) !important; }
+
+  /* GTM PHASES */
+  .phases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .phase-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .phase-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: rgba(0,180,216,0.08);
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    line-height: 1;
+  }
+
+  .phase-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .phase-focus {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .phase-list {
+    list-style: none;
+  }
+
+  .phase-list li {
+    font-size: 13px;
+    color: rgba(248,249,250,0.7);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,180,216,0.08);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .phase-list li::before {
+    content: '→';
+    color: var(--teal);
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  /* VISION */
+  .vision-block {
+    background: linear-gradient(135deg, rgba(68,188,248,0.08), rgba(252,76,92,0.04));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .vision-block::before {
+    content: '♥';
+    position: absolute;
+    font-size: 300px;
+    color: rgba(230,57,70,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .vision-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .vision-quote em {
+    color: var(--teal);
+    font-style: normal;
+  }
+
+  .vision-sub {
+    font-size: 16px;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: #0B8FBF;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding: 40px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .footer-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    animation: fadeInUp 0.7s ease forwards;
+  }
+
+  /* PILL TAGS */
+  .pill {
+    display: inline-block;
+    background: rgba(0,180,216,0.1);
+    border: 1px solid rgba(0,180,216,0.2);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin: 4px;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+
+  a.pill:hover {
+    background: rgba(0,180,216,0.22);
+    border-color: var(--teal);
+    transform: translateY(-1px);
+  }
+
+  .pill.red {
+    background: rgba(230,57,70,0.1);
+    border-color: rgba(230,57,70,0.2);
+    color: #e63946;
+  }
+
+  a.pill.red:hover {
+    background: rgba(230,57,70,0.22);
+    border-color: #e63946;
+  }
+
+  .pill.gold {
+    background: rgba(244,162,97,0.1);
+    border-color: rgba(244,162,97,0.2);
+    color: var(--gold);
+  }
+
+  a.pill.gold:hover {
+    background: rgba(244,162,97,0.22);
+    border-color: var(--gold);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .section { padding: 60px 20px; }
+    .hero { padding: 40px 20px; }
+    .nav { padding: 0 20px; }
+    .fin-grid { grid-template-columns: repeat(2, 1fr); }
+    .phases-grid { grid-template-columns: 1fr; }
+    .vision-block { padding: 40px 24px; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Validated Playbook · 2025</div>
+  <h1>CARDIO<span>AI</span></h1>
+  <p class="hero-sub">Heart Matters · Columbus, Ohio · Founded by Sampson Kontomah</p>
+  <p class="hero-desc">The world's first unified AI-powered cardiovascular diagnostics and care platform — detecting, predicting, and preventing heart disease in real time.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-value">5</div>
+      <div class="hero-stat-label">LOIs Secured</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">380</div>
+      <div class="hero-stat-label">Early Adopters</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">5</div>
+      <div class="hero-stat-label">University Partners</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-value">$1.9B</div>
+      <div class="hero-stat-label">Yr 5 Revenue Target</div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav" id="mainNav">
+  <div class="nav-logo">Cardio AI</div>
+  <div class="nav-links">
+
+    <!-- Problem -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="problem" class="nav-link-btn">Problem <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">The Problem</div>
+        <a href="https://www.heart.org/en/health-topics/heart-attack" target="_blank" rel="noopener" class="nsm-item"><span>🫀</span><div><div class="nsm-name">AHA: Heart Disease Stats</div><div class="nsm-sub">17M+ annual deaths globally</div></div></a>
+        <a href="https://www.cdc.gov/heartdisease/facts.htm" target="_blank" rel="noopener" class="nsm-item"><span>📊</span><div><div class="nsm-name">CDC Heart Disease Facts</div><div class="nsm-sub">U.S. $400B annual cost</div></div></a>
+        <a href="https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)" target="_blank" rel="noopener" class="nsm-item"><span>🌍</span><div><div class="nsm-name">WHO CVD Fact Sheet</div><div class="nsm-sub">Global burden of disease</div></div></a>
+        <a href="https://cardioailive.com/myocardial-infarction" target="_blank" rel="noopener" class="nsm-item"><span>⚡</span><div><div class="nsm-name">Cardio AI's Response</div><div class="nsm-sub">AI cardiology solutions</div></div></a>
+      </div>
+    </div>
+
+    <!-- Solution -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="solution" class="nav-link-btn">Solution <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">The Solution</div>
+        <a href="https://cardioai-tech-explorer.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>🔬</span><div><div class="nsm-name">Tech Explorer</div><div class="nsm-sub">Interactive platform demo</div></div></a>
+        <a href="https://cardioailive.com/capabilties" target="_blank" rel="noopener" class="nsm-item"><span>⚡</span><div><div class="nsm-name">Platform Capabilities</div><div class="nsm-sub">Full feature overview</div></div></a>
+        <a href="https://cardioailive.com/wcvdp" target="_blank" rel="noopener" class="nsm-item"><span>♀️</span><div><div class="nsm-name">Women's CVD Platform</div><div class="nsm-sub">WCVDP program</div></div></a>
+        <a href="https://cardioailive.com/iomt" target="_blank" rel="noopener" class="nsm-item"><span>📡</span><div><div class="nsm-name">IoMT Platform</div><div class="nsm-sub">Real-time wearable monitoring</div></div></a>
+      </div>
+    </div>
+
+    <!-- Product -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="product" class="nav-link-btn">Product <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">The Product</div>
+        <a href="https://cardioailive.com/products-section" target="_blank" rel="noopener" class="nsm-item"><span>📦</span><div><div class="nsm-name">All Products</div><div class="nsm-sub">Full product line overview</div></div></a>
+        <a href="https://cardioai-tech-explorer.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>🤖</span><div><div class="nsm-name">7 AI Agents Demo</div><div class="nsm-sub">Interactive agent explorer</div></div></a>
+        <a href="https://cardioailive.com/iomt" target="_blank" rel="noopener" class="nsm-item"><span>📡</span><div><div class="nsm-name">IoMT Wearables</div><div class="nsm-sub">Real-time cardiac monitoring</div></div></a>
+        <a href="https://cardioailive.com/symptoms-analyzer" target="_blank" rel="noopener" class="nsm-item"><span>🔍</span><div><div class="nsm-name">Symptoms Analyzer</div><div class="nsm-sub">AI-powered symptom tool</div></div></a>
+        <a href="https://iomt-interactive-dashboard.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>📡</span><div><div class="nsm-name">IoMT Live Dashboard</div><div class="nsm-sub">200 tests · 7 agents · real-time RPM</div></div></a>
+        <a href="https://product-demo-request-form.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>🚀</span><div><div class="nsm-name">Request a Demo</div><div class="nsm-sub">Schedule your walkthrough</div></div></a>
+      </div>
+    </div>
+
+    <!-- Traction -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="traction" class="nav-link-btn">Traction <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">Traction &amp; Validation</div>
+        <a href="https://cardioailive.com/digital-clinical-trials" target="_blank" rel="noopener" class="nsm-item"><span>🧪</span><div><div class="nsm-name">Clinical Trials</div><div class="nsm-sub">Beta &amp; pilot programs</div></div></a>
+        <a href="https://cardioailive.com/conference-presentations" target="_blank" rel="noopener" class="nsm-item"><span>🎤</span><div><div class="nsm-name">Conference Presentations</div><div class="nsm-sub">Research &amp; clinical validation</div></div></a>
+        <a href="https://cardioailive.com/terms-of-service-2" target="_blank" rel="noopener" class="nsm-item"><span>📊</span><div><div class="nsm-name">Investor Relations</div><div class="nsm-sub">Traction metrics &amp; LOIs</div></div></a>
+        <a href="https://cardioailive.com/women-s-cvd-health-platform" target="_blank" rel="noopener" class="nsm-item"><span>📰</span><div><div class="nsm-name">Press Release</div><div class="nsm-sub">Women's CVD health platform</div></div></a>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="team" class="nav-link-btn">Team <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">The Team</div>
+        <a href="https://cardioailive.com/team" target="_blank" rel="noopener" class="nsm-item"><span>👥</span><div><div class="nsm-name">Full Team Page</div><div class="nsm-sub">Meet all team members</div></div></a>
+        <a href="https://www.linkedin.com/in/sampson-kontomah-67973988/" target="_blank" rel="noopener" class="nsm-item"><span>🔗</span><div><div class="nsm-name">Sampson Kontomah</div><div class="nsm-sub">Founder &amp; CEO · LinkedIn</div></div></a>
+        <a href="https://cardioailive.com/new-page-2" target="_blank" rel="noopener" class="nsm-item"><span>🗂️</span><div><div class="nsm-name">Org Chart</div><div class="nsm-sub">Company structure</div></div></a>
+        <a href="https://cardioailive.com/career-section" target="_blank" rel="noopener" class="nsm-item"><span>💼</span><div><div class="nsm-name">Careers</div><div class="nsm-sub">Join the team</div></div></a>
+      </div>
+    </div>
+
+    <!-- Financials -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="financials" class="nav-link-btn">Financials <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">Financial Resources</div>
+        <a href="https://cardioailive.com/terms-of-service-2" target="_blank" rel="noopener" class="nsm-item"><span>📊</span><div><div class="nsm-name">Investor Relations</div><div class="nsm-sub">Investment information</div></div></a>
+        <a href="https://cardioailive.com/new-page-2" target="_blank" rel="noopener" class="nsm-item"><span>🗂️</span><div><div class="nsm-name">Organization Chart</div><div class="nsm-sub">Company structure &amp; scale</div></div></a>
+        <a href="https://product-demo-request-form.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>🚀</span><div><div class="nsm-name">Request a Demo</div><div class="nsm-sub">See ROI in action</div></div></a>
+        <a href="https://cardioailive.com/contact" target="_blank" rel="noopener" class="nsm-item"><span>✉️</span><div><div class="nsm-name">Contact for Deck</div><div class="nsm-sub">Request financial details</div></div></a>
+      </div>
+    </div>
+
+    <!-- Go-To-Market -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="gtm" class="nav-link-btn">Go-To-Market <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">Go-To-Market</div>
+        <a href="https://cardioailive.com/products-section" target="_blank" rel="noopener" class="nsm-item"><span>📦</span><div><div class="nsm-name">Products &amp; Pricing</div><div class="nsm-sub">PMPM tier overview</div></div></a>
+        <a href="https://cardioailive.com/digital-clinical-trials" target="_blank" rel="noopener" class="nsm-item"><span>🧪</span><div><div class="nsm-name">Clinical Trials</div><div class="nsm-sub">Phase 1 pilot programs</div></div></a>
+        <a href="https://cardioailive.com/wcvdp" target="_blank" rel="noopener" class="nsm-item"><span>♀️</span><div><div class="nsm-name">Women's CVD Platform</div><div class="nsm-sub">Phase 2 target segment</div></div></a>
+        <a href="https://product-demo-request-form.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>🚀</span><div><div class="nsm-name">Request a Demo</div><div class="nsm-sub">Start your pilot today</div></div></a>
+        <a href="https://cardioailive.com/contact" target="_blank" rel="noopener" class="nsm-item"><span>🤝</span><div><div class="nsm-name">Partnership Inquiries</div><div class="nsm-sub">EHR, payer &amp; device partners</div></div></a>
+      </div>
+    </div>
+
+    <!-- Competition -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="competition" class="nav-link-btn">Competition <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">Competitive Landscape</div>
+        <a href="https://cardioai-tech-explorer.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>🔬</span><div><div class="nsm-name">Tech Explorer</div><div class="nsm-sub">Our platform vs. competitors</div></div></a>
+        <a href="https://cardioailive.com/capabilties" target="_blank" rel="noopener" class="nsm-item"><span>⚡</span><div><div class="nsm-name">Platform Capabilities</div><div class="nsm-sub">Full feature comparison</div></div></a>
+        <a href="https://cardioailive.com/myocardial-infarction" target="_blank" rel="noopener" class="nsm-item"><span>🫀</span><div><div class="nsm-name">AI Cardiology</div><div class="nsm-sub">Clinical differentiation</div></div></a>
+        <a href="https://cardioailive.com/wcvdp" target="_blank" rel="noopener" class="nsm-item"><span>♀️</span><div><div class="nsm-name">Women's CVD — Unique Moat</div><div class="nsm-sub">$500B untouched market</div></div></a>
+      </div>
+    </div>
+
+    <!-- Milestones -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="milestones" class="nav-link-btn">Milestones <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">Roadmap &amp; Milestones</div>
+        <a href="https://cardioailive.com/digital-clinical-trials" target="_blank" rel="noopener" class="nsm-item"><span>🧪</span><div><div class="nsm-name">Beta &amp; Pilot Programs</div><div class="nsm-sub">Active clinical trials</div></div></a>
+        <a href="https://cardioailive.com/conference-presentations" target="_blank" rel="noopener" class="nsm-item"><span>🎤</span><div><div class="nsm-name">Conference Presentations</div><div class="nsm-sub">Validation &amp; research milestones</div></div></a>
+        <a href="https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-notification-510k" target="_blank" rel="noopener" class="nsm-item"><span>🏛️</span><div><div class="nsm-name">FDA 510(k) Overview</div><div class="nsm-sub">Regulatory pathway details</div></div></a>
+        <a href="https://product-demo-request-form.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>🚀</span><div><div class="nsm-name">Request a Demo</div><div class="nsm-sub">Join our early launch</div></div></a>
+      </div>
+    </div>
+
+    <!-- Clinical Use Cases -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="usecases" class="nav-link-btn">Use Cases <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">Clinical Use Cases</div>
+        <a href="https://iomt-interactive-dashboard.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>📡</span><div><div class="nsm-name">IoMT Live Dashboard</div><div class="nsm-sub">200 tests · 7 agents · real-time RPM</div></div></a>
+        <a href="https://cardioailive.com/wcvdp" target="_blank" rel="noopener" class="nsm-item"><span>♀️</span><div><div class="nsm-name">Women's CVD Platform</div><div class="nsm-sub">Pregnancy, SCAD, PPCM workflows</div></div></a>
+        <a href="https://cardioailive.com/myocardial-infarction" target="_blank" rel="noopener" class="nsm-item"><span>🫀</span><div><div class="nsm-name">High-Risk Cardiac Events</div><div class="nsm-sub">NSTEMI real-time AI response</div></div></a>
+        <a href="https://cardioailive.com/digital-clinical-trials" target="_blank" rel="noopener" class="nsm-item"><span>🧪</span><div><div class="nsm-name">Clinical Trials</div><div class="nsm-sub">Active beta &amp; pilot programs</div></div></a>
+        <a href="https://cardioailive.com/symptoms-analyzer" target="_blank" rel="noopener" class="nsm-item"><span>🔍</span><div><div class="nsm-name">Symptoms Analyzer</div><div class="nsm-sub">AI-powered symptom tool</div></div></a>
+        <a href="https://cardioailive.com/iomt" target="_blank" rel="noopener" class="nsm-item"><span>⌚</span><div><div class="nsm-name">IoMT Wearable Platform</div><div class="nsm-sub">RPM, AFib &amp; rehab monitoring</div></div></a>
+      </div>
+    </div>
+
+    <!-- Vision -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="vision" class="nav-link-btn">Vision <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">Long-Term Vision</div>
+        <a href="https://cardioailive.com" target="_blank" rel="noopener" class="nsm-item"><span>🏠</span><div><div class="nsm-name">Cardio AI Website</div><div class="nsm-sub">Our mission &amp; story</div></div></a>
+        <a href="https://cardioailive.com/blog" target="_blank" rel="noopener" class="nsm-item"><span>📝</span><div><div class="nsm-name">Blog &amp; Insights</div><div class="nsm-sub">Thought leadership</div></div></a>
+        <a href="https://cardioailive.com/wcvdp" target="_blank" rel="noopener" class="nsm-item"><span>♀️</span><div><div class="nsm-name">Women's CVD Platform</div><div class="nsm-sub">Equity in cardiac care</div></div></a>
+        <a href="https://cardioailive.com/conference-presentations" target="_blank" rel="noopener" class="nsm-item"><span>🌍</span><div><div class="nsm-name">Global Partnerships</div><div class="nsm-sub">AHA, WHO, ACC, ESC</div></div></a>
+        <a href="https://cardioailive.com/contact" target="_blank" rel="noopener" class="nsm-item"><span>🤝</span><div><div class="nsm-name">Partner With Us</div><div class="nsm-sub">Join the mission</div></div></a>
+      </div>
+    </div>
+
+    <!-- Valuation -->
+    <div class="nav-item-dropdown">
+      <a href="javascript:void(0)" data-section="valuation" class="nav-link-btn">Valuation <span class="nav-caret">▾</span></a>
+      <div class="nav-sub-menu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:52px;left:0;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:12px;padding:6px;width:268px;box-shadow:0 20px 56px rgba(0,0,0,0.55);z-index:9999;max-height:calc(100vh - 70px);overflow-y:auto;min-width:260px;transform:translateY(-6px);transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="nsm-header">Valuation &amp; Investment</div>
+        <a href="https://cardioailive.com/terms-of-service-2" target="_blank" rel="noopener" class="nsm-item"><span>📊</span><div><div class="nsm-name">Investor Relations</div><div class="nsm-sub">Investment information</div></div></a>
+        <a href="https://www.bvp.com/atlas/state-of-health-ai-2026" target="_blank" rel="noopener" class="nsm-item"><span>📈</span><div><div class="nsm-name">BVP: State of Health AI 2026</div><div class="nsm-sub">Market benchmarks &amp; multiples</div></div></a>
+        <a href="https://ir.heartflow.com/news-releases/news-release-details/heartflow-inc-announces-closing-upsized-initial-public-offering" target="_blank" rel="noopener" class="nsm-item"><span>🏛️</span><div><div class="nsm-name">HeartFlow IPO — $2.2B</div><div class="nsm-sub">Key cardiovascular AI comp</div></div></a>
+        <a href="https://www.viz.ai/news/viz-ai-raises-100-million-in-series-d-funding" target="_blank" rel="noopener" class="nsm-item"><span>💡</span><div><div class="nsm-name">Viz.ai Series D — $1.2B</div><div class="nsm-sub">Cardiovascular AI comparable</div></div></a>
+        <a href="https://product-demo-request-form.vercel.app/" target="_blank" rel="noopener" class="nsm-item"><span>🚀</span><div><div class="nsm-name">Request a Demo</div><div class="nsm-sub">Investor demo available</div></div></a>
+        <a href="/cdn-cgi/l/email-protection#5d34332b382e291d3e3c2f3934323c3431342b38733e3230" class="nsm-item"><span>✉️</span><div><div class="nsm-name"><span class="__cf_email__" data-cfemail="97fef9e1f2e4e3d7f4f6e5f3fef8f6fefbfee1f2b9f4f8fa">[email&#160;protected]</span></div><div class="nsm-sub">Contact investor relations</div></div></a>
+      </div>
+    </div>
+
+  </div>
+  <div class="nav-resources">
+    <div class="resources-dropdown">
+      <button class="resources-btn" id="resourcesBtn">
+        <span>Resources</span>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="resources-menu" id="resourcesMenu" style="visibility:hidden;opacity:0;pointer-events:none;position:absolute;right:0;top:52px;background:#0D2E52;border:1px solid rgba(68,188,248,0.2);border-radius:14px;padding:8px;width:280px;box-shadow:0 20px 60px rgba(0,0,0,0.5);z-index:9999;max-height:80vh;overflow-y:auto;transition:opacity 0.18s ease,transform 0.18s ease,visibility 0s linear 0.18s;">
+        <div class="resources-group-label">Company</div>
+        <a class="resource-item" href="https://cardioailive.com" target="_blank" rel="noopener">
+          <span class="resource-icon">🏠</span>
+          <div><div class="resource-name">Cardio AI Website</div><div class="resource-sub">cardioailive.com</div></div>
+        </a>
+        <a class="resource-item" href="https://cardioailive.com/team" target="_blank" rel="noopener">
+          <span class="resource-icon">👥</span>
+          <div><div class="resource-name">Full Team</div><div class="resource-sub">Meet the team</div></div>
+        </a>
+        <a class="resource-item" href="https://cardioailive.com/capabilties" target="_blank" rel="noopener">
+          <span class="resource-icon">⚡</span>
+          <div><div class="resource-name">Platform Capabilities</div><div class="resource-sub">Full feature overview</div></div>
+        </a>
+        <a class="resource-item" href="https://cardioailive.com/products-section" target="_blank" rel="noopener">
+          <span class="resource-icon">📦</span>
+          <div><div class="resource-name">Products</div><div class="resource-sub">All product lines</div></div>
+        </a>
+        <a class="resource-item" href="https://cardioailive.com/blog" target="_blank" rel="noopener">
+          <span class="resource-icon">📝</span>
+          <div><div class="resource-name">Blog</div><div class="resource-sub">Latest updates & insights</div></div>
+        </a>
+        <div class="resources-group-label">Technology</div>
+        <a class="resource-item" href="https://cardioai-tech-explorer.vercel.app/" target="_blank" rel="noopener">
+          <span class="resource-icon">🔬</span>
+          <div><div class="resource-name">Tech Explorer</div><div class="resource-sub">Interactive platform demo</div></div>
+        </a>
+        <a class="resource-item" href="https://cardioailive.com/iomt" target="_blank" rel="noopener">
+          <span class="resource-icon">📡</span>
+          <div><div class="resource-name">IoMT Platform</div><div class="resource-sub">Wearable integration docs</div></div>
+        </a>
+        <a class="resource-item" href="https://cardioailive.com/digital-clinical-trials" target="_blank" rel="noopener">
+          <span class="resource-icon">🧪</span>
+          <div><div class="resource-name">Clinical Trials</div><div class="resource-sub">Digital trial programs</div></div>
+        </a>
+        <a class="resource-item" href="https://cloud.google.com/vertex-ai" target="_blank" rel="noopener">
+          <span class="resource-icon">☁️</span>
+          <div><div class="resource-name">GCP Vertex AI</div><div class="resource-sub">Google Cloud AI platform</div></div>
+        </a>
+        <a class="resource-item" href="https://aws.amazon.com/health/gen-ai/" target="_blank" rel="noopener">
+          <span class="resource-icon">🟠</span>
+          <div><div class="resource-name">AWS AI for Health</div><div class="resource-sub">Amazon AI healthcare solutions</div></div>
+        </a>
+        <a class="resource-item" href="https://azure.microsoft.com/en-us/solutions/ai/" target="_blank" rel="noopener">
+          <span class="resource-icon">🔷</span>
+          <div><div class="resource-name">Azure AI</div><div class="resource-sub">Microsoft AI cloud platform</div></div>
+        </a>
+        <a class="resource-item" href="https://openai.com/solutions/healthcare/" target="_blank" rel="noopener">
+          <span class="resource-icon">🤖</span>
+          <div><div class="resource-name">OpenAI Healthcare</div><div class="resource-sub">ChatGPT for Healthcare · HIPAA-compliant</div></div>
+        </a>
+        <div class="resources-group-label">Clinical & Research</div>
+        <a class="resource-item" href="https://cardioailive.com/myocardial-infarction" target="_blank" rel="noopener">
+          <span class="resource-icon">🫀</span>
+          <div><div class="resource-name">AI Cardiology</div><div class="resource-sub">Clinical AI applications</div></div>
+        </a>
+        <a class="resource-item" href="https://cardioailive.com/conference-presentations" target="_blank" rel="noopener">
+          <span class="resource-icon">🎤</span>
+          <div><div class="resource-name">Conference Presentations</div><div class="resource-sub">Research & speaking</div></div>
+        </a>
+        <a class="resource-item" href="https://cardioailive.com/wcvdp" target="_blank" rel="noopener">
+          <span class="resource-icon">♀️</span>
+          <div><div class="resource-name">Women's CVD Platform</div><div class="resource-sub">WCVDP program</div></div>
+        </a>
+        <div class="resources-group-label">Investors</div>
+        <a class="resource-item" href="https://cardioailive.com/terms-of-service-2" target="_blank" rel="noopener">
+          <span class="resource-icon">📊</span>
+          <div><div class="resource-name">Investor Relations</div><div class="resource-sub">Investment information</div></div>
+        </a>
+        <a class="resource-item" href="https://product-demo-request-form.vercel.app/" target="_blank" rel="noopener">
+          <span class="resource-icon">🚀</span>
+          <div><div class="resource-name">Request a Demo</div><div class="resource-sub">Schedule your walkthrough</div></div>
+        </a>
+        <a class="resource-item" href="https://cardioailive.com/contact" target="_blank" rel="noopener">
+          <span class="resource-icon">✉️</span>
+          <div><div class="resource-name">Contact</div><div class="resource-sub">Get in touch</div></div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER (populated by JS) -->
+<div class="nav-mobile-drawer" id="mobileDrawer"></div>
+
+<!-- PROBLEM -->
+<div class="divider"></div>
+<section class="section" id="problem">
+  <p class="section-label">01 · The Problem</p>
+  <h2 class="section-title">Cardiac care is broken,<br>fragmented & dangerously slow.</h2>
+  <p class="section-desc">Cardiovascular disease kills 17M+ people annually and costs the U.S. $400B/year — yet diagnosis remains manual, siloed, and inaccessible.</p>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-icon">🔀</span>
+      <div class="card-title">Fragmented Data</div>
+      <p class="card-desc">ECG, imaging, lab results, and wearable data live in separate systems. Clinicians manually synthesize across platforms — a slow, error-prone process where minutes cost lives.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">👨‍⚕️</span>
+      <div class="card-title">Specialist Shortage</div>
+      <p class="card-desc">A worsening global cardiologist shortage leaves patients waiting weeks for consultations — by which time preventable cardiac events have already occurred.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎯</span>
+      <div class="card-title">Single-Modality AI</div>
+      <p class="card-desc">Existing AI tools address only one modality — ECG or imaging or risk scores — never the full clinical picture. Clinicians stitch together partial insights from disconnected platforms.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">⚡</span>
+      <div class="card-title">Reactive, Not Predictive</div>
+      <p class="card-desc">Current cardiology workflows are reactive. There is no infrastructure for continuous, proactive monitoring that predicts and prevents cardiac events before they happen.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">♀️</span>
+      <div class="card-title">Women Underserved</div>
+      <p class="card-desc">A $500B market gap: women are systematically misdiagnosed because no platform incorporates sex-specific CVD risk factors. Heart disease kills more women than all cancers combined.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💸</span>
+      <div class="card-title">Rising Costs</div>
+      <p class="card-desc">Hospitals face mounting pressure to reduce costs while improving outcomes. Manual workflows, redundant testing, and prolonged diagnostic timelines drive costs higher every year.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SOLUTION -->
+<section class="section" id="solution">
+  <p class="section-label">02 · The Solution</p>
+  <h2 class="section-title">One platform.<br>Every cardiac data point. Real time.</h2>
+  <p class="section-desc">Cardio AI's Unified Master Orchestrator synthesizes all cardiac data streams into one intelligent, automated, actionable system.</p>
+
+  <div class="vision-block" style="margin-bottom: 60px;">
+    <p class="vision-quote">
+      "No solution today unifies ECG, imaging, biomarkers, IoMT, and risk prediction into one real-time cardiac intelligence platform — <em>until Cardio AI.</em>"
+    </p>
+    <p class="vision-sub">The world's first complete cardiovascular AI platform</p>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag">Core Engine</span>
+      <div class="card-title">Unified Master Orchestrator</div>
+      <p class="card-desc">Central coordination engine with task routing, load balancing, state management, event broadcasting, error recovery, and metrics collection — managing all 5 subsystems in real time.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">AI Agents</span>
+      <div class="card-title">7 Specialized AI Agents</div>
+      <p class="card-desc">Dedicated agents for ECG, echocardiography, lab biomarkers, risk assessment (TIMI & GRACE), diagnostic synthesis, personalized treatment, and prognosis & survival analysis.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Prevention</span>
+      <div class="card-title">5 CVD Risk Calculators</div>
+      <p class="card-desc">AI-powered AHA-aligned predictors for AMI, stroke, heart failure, sudden cardiac death, and AFib — with C-statistics up to 0.80, 95% confidence intervals, and 1/5/10-year timeframes.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Monitoring</span>
+      <div class="card-title">IoMT Wearable Platform</div>
+      <p class="card-desc">Real-time continuous cardiac monitoring via MQTT, HTTP, CoAP, and WebSocket protocols — with instant alert generation, anomaly detection, and &lt;1s alert latency.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Imaging</span>
+      <div class="card-title">PACS/DICOM Platform</div>
+      <p class="card-desc">6 specialized imaging agents for DICOM ingestion, preprocessing, segmentation, quantification, T1/T2 mapping, calcium scoring, and automated HL7-integrated report generation.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Unique</span>
+      <div class="card-title">Women's CVD Platform</div>
+      <p class="card-desc">The only AI platform incorporating sex-specific risk factors, hormonal influences, and pregnancy-related cardiac conditions — addressing a $500B underserved market no competitor touches.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRODUCT -->
+<section class="section" id="product">
+  <p class="section-label">03 · The Product</p>
+  <h2 class="section-title">6-Step Automated<br>Cardiac Workup</h2>
+  <p class="section-desc">From IoMT vitals to final treatment plan — every patient receives a complete, automated cardiac assessment in real time.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Step 01</div>
+      <div class="timeline-title">IoMT Vitals Collection</div>
+      <p class="timeline-desc">Real-time continuous monitoring from wearable devices. Data ingested via MQTT, HTTP, CoAP, and WebSocket protocols with &lt;1s alert latency.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Step 02</div>
+      <div class="timeline-title">ECG Analysis</div>
+      <p class="timeline-desc">AI-powered STEMI/NSTEMI detection, arrhythmia classification, and ICD-10 coding. 89% diagnostic confidence on echocardiogram analysis.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Step 03</div>
+      <div class="timeline-title">Risk Calculation</div>
+      <p class="timeline-desc">5 AI-powered CVD risk calculators run simultaneously — AMI, stroke, heart failure, SCD, and AFib — with 95% confidence intervals and AHA Guidelines alignment.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Step 04</div>
+      <div class="timeline-title">Medical Imaging Analysis</div>
+      <p class="timeline-desc">PACS/DICOM platform with 6 specialized agents. EchoFrame model achieves 91.37% Dice score for left ventricle segmentation deployed on GCP Vertex AI.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Step 05</div>
+      <div class="timeline-title">Diagnostic Synthesis</div>
+      <p class="timeline-desc">Evidence-based diagnostic agent synthesizes all data streams — ECG, imaging, labs, biomarkers, and risk scores — into a unified clinical picture with differential diagnosis.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Step 06</div>
+      <div class="timeline-title">Treatment Plan & Report</div>
+      <p class="timeline-desc">Personalized treatment recommendations, drug dosage optimization, prognosis, survival analysis, and automated report generation with HL7 integration for EHR delivery.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 60px;">
+    <p class="section-label" style="margin-bottom: 20px;">Business Model · PMPM SaaS</p>
+    <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+      <div class="card" style="text-align: center;">
+        <div class="traction-value" style="font-size: 32px;">$30</div>
+        <div class="card-title" style="font-size: 16px; margin: 8px 0 4px;">Tier 1</div>
+        <p class="card-desc" style="font-size: 12px;">Core AI diagnostics</p>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="traction-value" style="font-size: 32px;">$50</div>
+        <div class="card-title" style="font-size: 16px; margin: 8px 0 4px;">Tier 2</div>
+        <p class="card-desc" style="font-size: 12px;">Advanced analytics</p>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="traction-value" style="font-size: 32px;">$100</div>
+        <div class="card-title" style="font-size: 16px; margin: 8px 0 4px;">Tier 3</div>
+        <p class="card-desc" style="font-size: 12px;">Full platform access</p>
+      </div>
+      <div class="card" style="text-align: center;">
+        <div class="traction-value" style="font-size: 32px;">$40</div>
+        <div class="card-title" style="font-size: 16px; margin: 8px 0 4px;">Tier 4</div>
+        <p class="card-desc" style="font-size: 12px;">IoMT-RPM monitoring</p>
+      </div>
+      <div class="card" style="text-align: center; border-color: rgba(0,180,216,0.4);">
+        <div class="traction-value" style="font-size: 32px;">$220</div>
+        <div class="card-title" style="font-size: 16px; margin: 8px 0 4px;">Complete</div>
+        <p class="card-desc" style="font-size: 12px;">All 4 tiers bundled</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TRACTION -->
+<section class="section" id="traction">
+  <p class="section-label">04 · Traction</p>
+  <h2 class="section-title">Validated by the<br>clinical community.</h2>
+  <p class="section-desc">Strong early momentum across clinical validation, commercial pipeline, and technical deployment.</p>
+
+  <div class="traction-grid">
+    <div class="traction-box">
+      <div class="traction-value">5</div>
+      <div class="traction-label">Letters of Intent secured from health systems</div>
+    </div>
+    <div class="traction-box">
+      <div class="traction-value">380</div>
+      <div class="traction-label">Early adopters identified in active pipeline</div>
+    </div>
+    <div class="traction-box">
+      <div class="traction-value">5</div>
+      <div class="traction-label">University medical center partnerships</div>
+    </div>
+    <div class="traction-box">
+      <div class="traction-value">89%</div>
+      <div class="traction-label">Diagnostic confidence on echo analysis</div>
+    </div>
+    <div class="traction-box">
+      <div class="traction-value">91%</div>
+      <div class="traction-label">Dice score on LV segmentation (EchoFrame)</div>
+    </div>
+    <div class="traction-box">
+      <div class="traction-value">0.80</div>
+      <div class="traction-label">C-statistic on AFib risk calculator</div>
+    </div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag">Clinical</span>
+      <div class="card-title">DatosX Partnership</div>
+      <p class="card-desc">Official clinical validation partner providing rigorous, peer-reviewed evidence to support FDA 510(k) and De Novo submissions across multiple product lines.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Regulatory</span>
+      <div class="card-title">FDA Pathway Active</div>
+      <p class="card-desc">FDA 510(k) clearance and De Novo submissions in preparation across multiple AI-powered product lines — establishing first-of-kind regulatory pathways in cardiovascular AI.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Technical</span>
+      <div class="card-title">Production Deployed</div>
+      <p class="card-desc">AI models deployed on GCP Vertex AI. Full HIPAA-compliant cloud infrastructure operational. EHR/EMR integration frameworks established with Epic and Cerner.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TEAM -->
+<section class="section" id="team">
+  <p class="section-label">05 · The Team</p>
+  <h2 class="section-title">Clinical authority meets<br>AI engineering depth.</h2>
+  <p class="section-desc">A team built on 5+ years of shared trust, domain expertise, and proven collaboration — assembled through conviction, not convenience.</p>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-avatar">SK</div>
+      <div class="team-name">Sampson Kontomah</div>
+      <div class="team-role">Founder & CEO · Chief AI Scientist</div>
+      <p class="team-bio">15+ years in AI, enterprise technology & cardiovascular medicine. Expert in multi-agent systems. Met the core team through AHA conference and 5+ year relationships. Economics, Ohio State University.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">TN</div>
+      <div class="team-name">Dr. Tamanna Nahar</div>
+      <div class="team-role">Co-Founder · Chief Medical Advisor</div>
+      <p class="team-bio">MD, MBA, FACC, FASE. 25+ years as Board-Certified Nuclear Cardiologist. Former Chief Cardiologist at Harlem Hospital. Cardiology fellowships at Yale & Cornell. Met Sampson at AHA conference.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">HC</div>
+      <div class="team-name">Harshal Chalke</div>
+      <div class="team-role">Chief AI Officer</div>
+      <p class="team-bio">Master's in AI, Rochester Institute of Technology. Built production models: 89% echo confidence, 91.37% LV segmentation Dice score on GCP Vertex AI. 5+ year collaborator with CEO.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">GW</div>
+      <div class="team-name">Galax Womack</div>
+      <div class="team-role">Chief Technology Officer</div>
+      <p class="team-bio">Expert in HIPAA-compliant, scalable systems. Specializes in Python, Flask, Django, AWS, and EHR integration using FHIR and HL7. Built telehealth platforms across healthcare and biotech.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">MV</div>
+      <div class="team-name">Mahitha Vudutha</div>
+      <div class="team-role">VP of Product</div>
+      <p class="team-bio">Deep expertise in mobile health platforms and iOS/Android development. Translates complex cardiac AI capabilities into intuitive clinical workflows for patients and providers.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">AP</div>
+      <div class="team-name">Avi Patel</div>
+      <div class="team-role">VP of Engineering</div>
+      <p class="team-bio">Architected Cardio AI's GCP infrastructure from the ground up. Integrated Python-based AI agents with scalable frontend systems. HIPAA-compliant practices embedded across development lifecycle.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">SB</div>
+      <div class="team-name">Dr. Syed Bashar</div>
+      <div class="team-role">Senior Research Scientist</div>
+      <p class="team-bio">PhD, Biomedical Engineering, University of Connecticut. Postdoctoral research at Johns Hopkins & Georgia Tech. Specializes in AI-based AFib detection via wearable technology.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">DS</div>
+      <div class="team-name">Dr. Dibakar Sigdel</div>
+      <div class="team-role">Chief Data Scientist</div>
+      <p class="team-bio">PhD. 8+ years in AI/ML and multi-omics analysis. Led AI projects at UCLA and Truveta. Founder of Mindverse Computing exploring quantum computing applications in healthcare.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">WF</div>
+      <div class="team-name">Wilson Fay</div>
+      <div class="team-role">Director of Investment & Finance</div>
+      <p class="team-bio">Venture & Healthcare Technology expert focused on investment partnerships, fundraising, and financial strategy. Brings deep expertise in structuring healthcare investment deals and capital formation. Holds a Juris Doctor from the University of Wisconsin.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-avatar">SR</div>
+      <div class="team-name">Samad Reed</div>
+      <div class="team-role">Head of Finance</div>
+      <p class="team-bio">Finance executive with 10+ years across venture capital, investment banking, and consulting. Leads financial strategy, fundraising, and scaling operations with a strong mix of investor insight and hands-on operator experience. MBA, Georgetown University · BSBA Economics & Finance, University of Hartford.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FINANCIALS -->
+<section class="section" id="financials">
+  <p class="section-label">06 · Financial Projections</p>
+  <h2 class="section-title">Moderate 5-Year<br>Revenue Outlook.</h2>
+  <p class="section-desc">PMPM SaaS model with 45-50% EBITDA margins at scale. Self-sustaining growth from a single seed round.</p>
+
+  <div class="fin-grid" style="margin-bottom: 40px;">
+    <div class="fin-cell header">Year</div>
+    <div class="fin-cell header">Members</div>
+    <div class="fin-cell header">Revenue</div>
+    <div class="fin-cell header">EBITDA</div>
+    <div class="fin-cell header">Margin</div>
+
+    <div class="fin-cell"><div class="year">2027</div><div class="value" style="font-size:16px; color: var(--muted);">Year 1</div></div>
+    <div class="fin-cell"><div class="value">25K</div></div>
+    <div class="fin-cell"><div class="value">$25M</div></div>
+    <div class="fin-cell"><div class="value">$11M</div></div>
+    <div class="fin-cell"><div class="value">45%</div></div>
+
+    <div class="fin-cell"><div class="year">2028</div><div class="value" style="font-size:16px; color: var(--muted);">Year 2</div></div>
+    <div class="fin-cell"><div class="value">100K</div></div>
+    <div class="fin-cell"><div class="value">$150M</div></div>
+    <div class="fin-cell"><div class="value">$68M</div></div>
+    <div class="fin-cell"><div class="value">45%</div></div>
+
+    <div class="fin-cell"><div class="year">2029</div><div class="value" style="font-size:16px; color: var(--muted);">Year 3</div></div>
+    <div class="fin-cell"><div class="value">400K</div></div>
+    <div class="fin-cell"><div class="value">$600M</div></div>
+    <div class="fin-cell"><div class="value">$288M</div></div>
+    <div class="fin-cell"><div class="value">48%</div></div>
+
+    <div class="fin-cell"><div class="year">2030</div><div class="value" style="font-size:16px; color: var(--muted);">Year 4</div></div>
+    <div class="fin-cell"><div class="value">750K</div></div>
+    <div class="fin-cell"><div class="value">$1.1B</div></div>
+    <div class="fin-cell"><div class="value">$550M</div></div>
+    <div class="fin-cell"><div class="value">50%</div></div>
+
+    <div class="fin-cell"><div class="year">2031</div><div class="value" style="font-size:16px; color: var(--muted);">Year 5</div></div>
+    <div class="fin-cell"><div class="value">1.2M</div></div>
+    <div class="fin-cell"><div class="value">$1.9B</div></div>
+    <div class="fin-cell"><div class="value">$950M</div></div>
+    <div class="fin-cell"><div class="value">50%</div></div>
+  </div>
+
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-tag">Capital Efficiency</span>
+      <div class="card-title">$5M Seed Only</div>
+      <p class="card-desc">Self-sustaining growth from Year 1 cash generation. Optional Series B for international expansion only. No bridge financing required.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Unit Economics</span>
+      <div class="card-title">LTV/CAC: 50x</div>
+      <p class="card-desc">Customer LTV of $7,584 with payback period under 3 months and churn below 5% — world-class SaaS unit economics driven by sticky clinical workflows.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Scalability</span>
+      <div class="card-title">Zero Marginal Cost</div>
+      <p class="card-desc">AI platform scales from 25K to 1.2M members without proportional cost increases. Revenue per employee grows from $0.68M to $9M+ over 5 years.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GTM -->
+<section class="section" id="gtm">
+  <p class="section-label">07 · Go-To-Market</p>
+  <h2 class="section-title">Three phases.<br>Academic to national scale.</h2>
+  <p class="section-desc">A disciplined, phased go-to-market strategy moving from clinical validation to regional expansion to national payer-driven scale.</p>
+
+  <div class="phases-grid">
+    <div class="phase-card">
+      <div class="phase-number">1</div>
+      <div class="phase-tag">Months 1–12</div>
+      <div class="phase-title">Clinical Foundation</div>
+      <div class="phase-focus">Academic medical centers & early adopters</div>
+      <ul class="phase-list">
+        <li>Direct enterprise sales</li>
+        <li>5 university medical center partners</li>
+        <li>Convert 5 LOIs to contracts</li>
+        <li>Activate 380 early adopters</li>
+        <li>DatosX clinical validation</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-number">2</div>
+      <div class="phase-tag">Months 12–24</div>
+      <div class="phase-title">Regional Expansion</div>
+      <div class="phase-focus">Regional health systems & women's health networks</div>
+      <ul class="phase-list">
+        <li>Epic & Cerner partnerships</li>
+        <li>Medical device manufacturers</li>
+        <li>Women's health networks</li>
+        <li>Community hospital rollout</li>
+        <li>Channel-driven distribution</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-number">3</div>
+      <div class="phase-tag">Months 24–36</div>
+      <div class="phase-title">National Scale</div>
+      <div class="phase-focus">National deployment via payer partnerships</div>
+      <ul class="phase-list">
+        <li>Payer collaborations at scale</li>
+        <li>ACC, AHA, ACOG endorsements</li>
+        <li>WHO & ESC global partnerships</li>
+        <li>FDA-cleared commercial launch</li>
+        <li>International expansion prep</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- COMPETITION -->
+<section class="section" id="competition">
+  <p class="section-label">08 · Competitive Landscape</p>
+  <h2 class="section-title">10 point solutions.<br>One complete platform.</h2>
+  <p class="section-desc">Every competitor addresses 1-3 cardiac modalities. Cardio AI is the only fully integrated cardiac intelligence platform.</p>
+
+  <div style="overflow-x: auto; border-radius: 12px; border: 1px solid var(--border);">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>ECG</th>
+          <th>Imaging</th>
+          <th>Treatment</th>
+          <th>Remote Mon.</th>
+          <th>CVD Risk</th>
+          <th>Women's CVD</th>
+          <th>AI Agents</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="us">
+          <td>⭐ Cardio AI</td>
+          <td class="yes">YES</td>
+          <td class="yes">ALL</td>
+          <td class="yes">YES</td>
+          <td class="yes">YES</td>
+          <td class="yes">5 AI</td>
+          <td class="yes">YES</td>
+          <td class="yes">8</td>
+        </tr>
+        <tr>
+          <td>Eko Health</td>
+          <td class="yes">YES</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">2</td>
+        </tr>
+        <tr>
+          <td>Cleerly</td>
+          <td class="no">NO</td>
+          <td class="partial">CT</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">1</td>
+        </tr>
+        <tr>
+          <td>Ultromics</td>
+          <td class="no">NO</td>
+          <td class="partial">MRI</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">2</td>
+        </tr>
+        <tr>
+          <td>Viz.ai</td>
+          <td class="no">NO</td>
+          <td class="partial">CT</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">2</td>
+        </tr>
+        <tr>
+          <td>Tempus</td>
+          <td class="no">NO</td>
+          <td class="partial">Part</td>
+          <td class="yes">YES</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">3</td>
+        </tr>
+        <tr>
+          <td>Alive Cor</td>
+          <td class="yes">YES</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="yes">YES</td>
+          <td class="no">NO</td>
+          <td class="no">NO</td>
+          <td class="no">2</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div style="margin-top: 48px;">
+    <p class="section-label" style="margin-bottom: 20px;">Competitive Advantages</p>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-tag">Unique</span>
+        <div class="card-title">Women's CVD Platform</div>
+        <p class="card-desc">Only platform addressing sex-specific CVD risk factors in a $500B underserved market. No competitor has built this.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Technical</span>
+        <div class="card-title">Master Orchestrator</div>
+        <p class="card-desc">No competitor has a central engine synthesizing all cardiac data modalities simultaneously. Every other solution is a point product.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Clinical</span>
+        <div class="card-title">Complete Care Continuum</div>
+        <p class="card-desc">Screening → Diagnosis → Treatment → Monitoring. The only platform that follows a patient through the entire cardiac care journey.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Integration</span>
+        <div class="card-title">Deep Interoperability</div>
+        <p class="card-desc">Seamless Epic/Cerner EHR integration, multi-protocol IoMT wearable support, and PACS/DICOM compatibility removes the biggest adoption barrier in healthtech.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MILESTONES -->
+<section class="section" id="milestones">
+  <p class="section-label">09 · Roadmap</p>
+  <h2 class="section-title">From validation<br>to market dominance.</h2>
+  <p class="section-desc">Six critical milestones on the path to becoming the global standard for cardiovascular AI.</p>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 01 · In Progress</div>
+      <div class="timeline-title">Complete Beta & Pilot Studies</div>
+      <p class="timeline-desc">Finalize active pilots across 5 university medical center partners and health systems — generating real-world clinical performance data across diverse patient populations.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 02 · In Progress</div>
+      <div class="timeline-title">Gather Clinical Validation Data</div>
+      <p class="timeline-desc">Compile and analyze validation data through DatosX and university medical center partnerships — building the rigorous evidence base required for regulatory submission.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 03 · Upcoming</div>
+      <div class="timeline-title">FDA 510(k) Clearance Submission</div>
+      <p class="timeline-desc">Submit and obtain 510(k) clearance for initial product lines — establishing regulatory credibility and formal market access for AI-assisted cardiovascular diagnostics.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 04 · Upcoming</div>
+      <div class="timeline-title">De Novo Submissions</div>
+      <p class="timeline-desc">File De Novo submissions across multiple novel AI-powered product lines — securing first-of-kind regulatory pathways for our most innovative diagnostic capabilities.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 05 · Upcoming</div>
+      <div class="timeline-title">Commercial Launch</div>
+      <p class="timeline-desc">Execute full commercial launch targeting hospitals, community hospitals, health systems, and payers across all four PMPM pricing tiers with full EHR integration.</p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 06 · Year 1</div>
+      <div class="timeline-title">Revenue Generation at Scale</div>
+      <p class="timeline-desc">Activate 5 LOIs, convert 380 early adopters, and scale toward 25,000+ members and $25M+ revenue in Year 1 — fully self-funded from seed round.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLINICAL USE CASES -->
+<section class="section" id="usecases">
+  <p class="section-label">10 · Clinical Use Cases</p>
+  <h2 class="section-title">Real workflows.<br>Real patients. Real outcomes.</h2>
+  <p class="section-desc">From pregnancy monitoring to high-risk cardiac events — Cardio AI delivers measurable clinical impact across the full spectrum of cardiovascular care.</p>
+
+  <!-- Women's CVD Use Cases -->
+  <p class="section-label" style="margin-bottom: 20px;">Women's CVD Platform</p>
+  <div class="cards-grid" style="margin-bottom: 60px;">
+    <div class="card" style="border-color: rgba(230,57,70,0.3);">
+      <span class="card-icon">🤰</span>
+      <span class="card-tag" style="background:rgba(230,57,70,0.1);border-color:rgba(230,57,70,0.3);color:#e63946;">Pregnancy Monitoring</span>
+      <div class="card-title">Sarah, 35 · 28 Weeks Pregnant</div>
+      <p class="card-desc" style="margin-bottom:16px;">BP 165/105 detected → AI: 89.2% preeclampsia risk → Tier 2 physician alert → MFM consult triggered → Early intervention initiated.</p>
+      <div style="background:rgba(230,57,70,0.15);border-radius:8px;padding:10px 16px;text-align:center;">
+        <span style="color:#e63946;font-weight:700;font-family:'DM Mono',monospace;font-size:14px;">96.2% Detection Rate</span>
+      </div>
+    </div>
+    <div class="card" style="border-color: rgba(0,180,216,0.4);">
+      <span class="card-icon">💔</span>
+      <span class="card-tag">Atypical CVD</span>
+      <div class="card-title">Maria, 58 · Fatigue, No Chest Pain</div>
+      <p class="card-desc" style="margin-bottom:16px;">Non-specific symptoms → AI flags atypical pattern → Troponin 0.8 ng/mL elevated → SCAD evaluation triggered → Angiography confirms diagnosis.</p>
+      <div style="background:rgba(0,180,216,0.12);border-radius:8px;padding:10px 16px;text-align:center;">
+        <span style="color:var(--teal);font-weight:700;font-family:'DM Mono',monospace;font-size:14px;">94.7% SCAD Sensitivity</span>
+      </div>
+    </div>
+    <div class="card" style="border-color: rgba(74,222,128,0.3);">
+      <span class="card-icon">🩺</span>
+      <span class="card-tag" style="background:rgba(74,222,128,0.1);border-color:rgba(74,222,128,0.3);color:#4ade80;">Postpartum PPCM</span>
+      <div class="card-title">Jennifer, 32 · 2mo Postpartum</div>
+      <p class="card-desc" style="margin-bottom:16px;">Progressive dyspnea → Echo: LVEF 38% → PPCM diagnosed → Heart failure protocol started → Cardiology follow-up coordinated.</p>
+      <div style="background:rgba(74,222,128,0.1);border-radius:8px;padding:10px 16px;text-align:center;">
+        <span style="color:#4ade80;font-weight:700;font-family:'DM Mono',monospace;font-size:14px;">91.8% PPCM Detection</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- High-Risk Patient Use Case -->
+  <p class="section-label" style="margin-bottom: 20px;">High-Risk Patient · Real-Time AI Response</p>
+  <div style="background:var(--card-bg);border:1px solid var(--border);border-radius:20px;padding:40px;margin-bottom:60px;">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:24px;align-items:start;">
+
+      <!-- Patient Profile -->
+      <div style="background:rgba(0,180,216,0.06);border:1px solid rgba(0,180,216,0.2);border-radius:14px;padding:28px;">
+        <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:12px;">Patient Profile</div>
+        <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--white);margin-bottom:16px;">MARIA, 58</div>
+        <p style="font-size:13px;color:rgba(248,249,250,0.75);line-height:1.7;margin-bottom:20px;">
+          <span style="color:var(--teal);font-weight:600;">Symptoms:</span> Chest pain, dyspnea<br>
+          <span style="color:var(--teal);font-weight:600;">History:</span> T2 diabetes, hypertension<br>
+          <span style="color:var(--teal);font-weight:600;">Setting:</span> Community cardiology clinic<br>
+          <span style="color:var(--teal);font-weight:600;">Prior Dx:</span> Anxiety — misdiagnosed ×6 months
+        </p>
+        <div style="background:rgba(230,57,70,0.2);border-radius:10px;padding:16px;text-align:center;">
+          <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;color:#e63946;text-transform:uppercase;margin-bottom:4px;">AI Risk Score: HIGH</div>
+          <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:#e63946;">78%</div>
+        </div>
+      </div>
+
+      <!-- Steps -->
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="background:rgba(0,180,216,0.08);border:1px solid rgba(0,180,216,0.2);border-radius:12px;padding:20px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:28px;height:28px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--navy);flex-shrink:0;">1</div>
+            <div style="font-weight:600;font-size:14px;color:var(--white);">DATA INTAKE</div>
+          </div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;">ECG, echo, labs, and EHR history ingested simultaneously by the Master Orchestrator</p>
+        </div>
+        <div style="background:rgba(0,180,216,0.08);border:1px solid rgba(0,180,216,0.2);border-radius:12px;padding:20px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            <div style="width:28px;height:28px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--navy);flex-shrink:0;">2</div>
+            <div style="font-weight:600;font-size:14px;color:var(--white);">AI ANALYSIS</div>
+          </div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;">8 agents detect silent ST-depression, elevated TIMI score & microvascular ischemia — missed for 6 months</p>
+        </div>
+      </div>
+
+      <!-- Actions & Outcomes -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="background:rgba(0,180,216,0.06);border-radius:10px;padding:12px 16px;text-align:center;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:4px;">Cardio AI Actions & Outcomes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+          <div style="background:rgba(230,57,70,0.08);border:1px solid rgba(230,57,70,0.3);border-radius:10px;padding:14px;">
+            <div style="font-size:11px;font-weight:700;color:#e63946;letter-spacing:0.5px;margin-bottom:6px;">🚨 URGENT ALERT SENT</div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Cardiologist notified in real-time; cath lab placed on standby</p>
+          </div>
+          <div style="background:rgba(0,180,216,0.06);border:1px solid rgba(0,180,216,0.2);border-radius:10px;padding:14px;">
+            <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.5px;margin-bottom:6px;">✅ DIAGNOSIS CONFIRMED</div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">NSTEMI confirmed; previously misdiagnosed as anxiety for 6 months</p>
+          </div>
+          <div style="background:rgba(0,180,216,0.06);border:1px solid rgba(0,180,216,0.2);border-radius:10px;padding:14px;">
+            <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.5px;margin-bottom:6px;">💊 TREATMENT GENERATED</div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">Personalized dual-antiplatelet protocol pushed directly into EHR workflow</p>
+          </div>
+          <div style="background:rgba(0,180,216,0.06);border:1px solid rgba(0,180,216,0.2);border-radius:10px;padding:14px;">
+            <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.5px;margin-bottom:6px;">📡 CONTINUOUS MONITORING</div>
+            <p style="font-size:12px;color:var(--muted);line-height:1.5;">IoMT wearable tracks post-procedure recovery; 30-day readmission risk updated daily</p>
+          </div>
+        </div>
+        <div style="background:rgba(0,180,216,0.06);border:1px solid var(--border);border-radius:10px;padding:16px;display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div style="text-align:center;">
+            <span style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--teal);">11 min</span>
+            <div style="font-size:11px;color:var(--muted);">to alert</div>
+          </div>
+          <div style="text-align:center;">
+            <span style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--teal);">6 mo</span>
+            <div style="font-size:11px;color:var(--muted);">missed Dx corrected</div>
+          </div>
+          <div style="text-align:center;">
+            <span style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#4ade80;">0</span>
+            <div style="font-size:11px;color:var(--muted);">readmissions at 30 days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IoMT Clinical Use Cases -->
+  <p class="section-label" style="margin-bottom: 20px;">IoMT Clinical Workflow</p>
+  <div class="cards-grid" style="margin-bottom:32px;">
+    <div class="card">
+      <span class="card-icon">👤</span>
+      <span class="card-tag">Remote Monitoring</span>
+      <div class="card-title">Remote Patient Monitoring (RPM)</div>
+      <p class="card-desc">Post-discharge heart failure monitoring with daily vitals, AI trend analysis, and early intervention to reduce 30-day readmissions. 7-agent pipeline processes continuous RPM data streams.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">💓</span>
+      <span class="card-tag">Screening</span>
+      <div class="card-title">Atrial Fibrillation Screening</div>
+      <p class="card-desc">Population-level AFib detection using continuous ECG monitoring with >95% confidence, enabling early stroke prevention and anticoagulation therapy guidance.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🚑</span>
+      <span class="card-tag">Rehabilitation</span>
+      <div class="card-title">Cardiac Rehabilitation Monitoring</div>
+      <p class="card-desc">Post-MI rehab with real-time HR/rhythm monitoring, AI-detected arrhythmias, automatic safety interventions, and progress tracking via IoMT wearable integration.</p>
+    </div>
+  </div>
+
+  <!-- IoMT Dashboard CTA -->
+  <div style="background:linear-gradient(135deg,rgba(0,180,216,0.08),rgba(0,180,216,0.04));border:1px solid var(--border);border-radius:16px;padding:32px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;">
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:8px;">Live Interactive System</div>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:8px;">IoMT CardioAI Dashboard</div>
+      <p style="font-size:14px;color:var(--muted);max-width:500px;">200 tests passing · 7 active AI agents · 3-way HMAC-SHA256 + JWT authentication · 16 WebSocket protocol message types · Real-time RPM data pipeline</p>
+    </div>
+    <a href="https://iomt-interactive-dashboard.vercel.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:var(--navy);font-weight:700;font-size:14px;padding:14px 28px;border-radius:10px;text-decoration:none;white-space:nowrap;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+      🔬 Explore Live Dashboard →
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VISION -->
+<section class="section" id="vision">
+  <p class="section-label">11 · Long-Term Vision</p>
+  <h2 class="section-title">The global standard<br>for cardiac intelligence.</h2>
+
+  <div class="vision-block">
+    <p class="vision-quote">
+      "A world where no cardiac event goes undetected, no patient falls through the cracks, and every clinician has the <em>intelligence needed to save lives.</em>"
+    </p>
+    <p class="vision-sub">Sampson Kontomah · Founder & CEO · Cardio AI</p>
+  </div>
+
+  <div style="margin-top: 60px;" class="cards-grid">
+    <div class="card">
+      <span class="card-tag">Global</span>
+      <div class="card-title">International Expansion</div>
+      <p class="card-desc">Bringing AI-powered cardiac intelligence to underserved markets across Africa, Asia, and Latin America — where CVD burden is highest and specialist access is lowest.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Paradigm Shift</span>
+      <div class="card-title">Preventive Cardiology</div>
+      <p class="card-desc">Shifting from reactive treatment to proactive, continuous cardiac monitoring that predicts and prevents events before they occur — redefining the standard of care.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Equity</span>
+      <div class="card-title">Women's Heart Health</div>
+      <p class="card-desc">As the only platform addressing sex-specific CVD risk, Cardio AI will redefine how women's heart disease is detected, treated, and prevented globally.</p>
+    </div>
+    <div class="card">
+      <span class="card-tag">Infrastructure</span>
+      <div class="card-title">Cardiac Intelligence Layer</div>
+      <p class="card-desc">Becoming the cardiac intelligence layer for every major health system, payer, and EHR platform globally — embedded in the infrastructure of modern healthcare.</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 60px; text-align: center;">
+    <div class="pills">
+      <a class="pill" href="https://www.acc.org" target="_blank" rel="noopener">ACC</a>
+      <a class="pill" href="https://www.heart.org" target="_blank" rel="noopener">AHA</a>
+      <a class="pill" href="https://www.acog.org" target="_blank" rel="noopener">ACOG</a>
+      <a class="pill" href="https://www.who.int/news-room/fact-sheets/detail/cardiovascular-diseases-(cvds)" target="_blank" rel="noopener">WHO</a>
+      <a class="pill" href="https://www.escardio.org" target="_blank" rel="noopener">ESC</a>
+      <a class="pill red" href="https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-notification-510k" target="_blank" rel="noopener">FDA 510(k)</a>
+      <a class="pill red" href="https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/de-novo-request-program" target="_blank" rel="noopener">De Novo</a>
+      <a class="pill gold" href="https://www.epic.com/epic/post/clinical-decision-support" target="_blank" rel="noopener">Epic</a>
+      <a class="pill gold" href="https://www.oracle.com/health/clinical-suite/" target="_blank" rel="noopener">Cerner</a>
+      <a class="pill gold" href="https://cloud.google.com/vertex-ai" target="_blank" rel="noopener">GCP Vertex AI</a>
+      <a class="pill gold" href="https://aws.amazon.com/health/gen-ai/" target="_blank" rel="noopener">AWS AI</a>
+      <a class="pill gold" href="https://azure.microsoft.com/en-us/solutions/ai/" target="_blank" rel="noopener">Azure AI</a>
+      <a class="pill gold" href="https://openai.com/solutions/healthcare/" target="_blank" rel="noopener">OpenAI Healthcare</a>
+      <a class="pill" href="https://www.hhs.gov/hipaa/index.html" target="_blank" rel="noopener">HIPAA Compliant</a>
+      <a class="pill" href="https://www.hl7.org/fhir/overview.html" target="_blank" rel="noopener">HL7 / FHIR</a>
+      <a class="pill" href="https://www.dicomstandard.org" target="_blank" rel="noopener">PACS/DICOM</a>
+      <a class="pill" href="https://cardioailive.com/iomt" target="_blank" rel="noopener">IoMT</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- VALUATION -->
+<section class="section" id="valuation">
+  <p class="section-label">12 · Company Valuation</p>
+  <h2 class="section-title">What is Cardio AI<br>worth today?</h2>
+  <p class="section-desc">A rigorous, data-driven valuation anchored to 2025–2026 market benchmarks, comparable transactions, and three independent methodologies. Based on publicly available market data as of March 2026.</p>
+
+  <!-- 3-Scenario Summary -->
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border-radius:16px;overflow:hidden;margin-bottom:60px;">
+    <div style="background:#091929;padding:32px 28px;text-align:center;">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Current · Seed Stage</div>
+      <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:var(--white);line-height:1;margin-bottom:8px;">$50M–$80M</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:8px;">Pilots active · 5 LOIs · Pre-FDA</div>
+    </div>
+    <div style="background:#0B8FBF;padding:32px 28px;text-align:center;">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:12px;">Base Case · Series A</div>
+      <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:#ffffff;line-height:1;margin-bottom:8px;">$150M–$250M</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:8px;">510(k) submitted + first ARR</div>
+    </div>
+    <div style="background:#0A5F3C;padding:32px 28px;text-align:center;">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:12px;">Bull Case · Post-FDA</div>
+      <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:#ffffff;line-height:1;margin-bottom:8px;">$400M–$650M</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:8px;">FDA cleared + $10M+ ARR</div>
+    </div>
+  </div>
+
+  <!-- Breakout scenario -->
+  <div style="background:linear-gradient(135deg,rgba(68,188,248,0.08),rgba(10,95,60,0.08));border:1px solid rgba(68,188,248,0.25);border-radius:14px;padding:28px 36px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-bottom:60px;">
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:6px;">Breakout · Series B+</div>
+      <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--teal);">$800M – $1.2B</div>
+    </div>
+    <div style="font-size:13px;color:var(--muted);max-width:480px;">$25M+ ARR · 2 FDA clearances · payer partnerships secured · HeartFlow comparable at 40–50% stage-adjusted multiple</div>
+  </div>
+
+  <!-- Market Context -->
+  <p class="section-label" style="margin-bottom:20px;">Market Context</p>
+  <div class="cards-grid" style="margin-bottom:60px;">
+    <div class="card">
+      <div class="traction-value" style="font-size:28px;">$14.83B</div>
+      <div class="card-title" style="font-size:16px;margin:8px 0 4px;">AI in Cardiology by 2033</div>
+      <p class="card-desc" style="font-size:13px;">Growing at 31.17% CAGR from $1.69B in 2025. North America holds 46.79% share.</p>
+    </div>
+    <div class="card">
+      <div class="traction-value" style="font-size:28px;">62%</div>
+      <div class="card-title" style="font-size:16px;margin:8px 0 4px;">AI Health VC Share in H1 2025</div>
+      <p class="card-desc" style="font-size:13px;">AI-enabled healthcare startups raised an 83% premium over non-AI startups. Avg deal: $26.1M.</p>
+    </div>
+    <div class="card">
+      <div class="traction-value" style="font-size:28px;">63%</div>
+      <div class="card-title" style="font-size:16px;margin:8px 0 4px;">Series D+ Valuation Growth</div>
+      <p class="card-desc" style="font-size:13px;">Healthcare AI valuations grew 63% YoY in 2025. AI-services companies command 70–80%+ gross margins.</p>
+    </div>
+    <div class="card">
+      <div class="traction-value" style="font-size:28px;">$500B</div>
+      <div class="card-title" style="font-size:16px;margin:8px 0 4px;">Women's CVD Market Gap</div>
+      <p class="card-desc" style="font-size:13px;">Cardio AI is the only platform addressing sex-specific CVD risk factors. Zero direct competition in this category.</p>
+    </div>
+  </div>
+
+  <!-- Comparable Companies -->
+  <p class="section-label" style="margin-bottom:20px;">Comparable Companies · 2025–2026</p>
+  <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border);margin-bottom:60px;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead>
+        <tr style="background:#091929;">
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 16px;border-bottom:1px solid var(--border);">Company</th>
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 16px;border-bottom:1px solid var(--border);">Focus</th>
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:center;padding:14px 16px;border-bottom:1px solid var(--border);">Stage</th>
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:center;padding:14px 16px;border-bottom:1px solid var(--border);">Valuation</th>
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:center;padding:14px 16px;border-bottom:1px solid var(--border);">Raised</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:14px 16px;color:var(--white);font-weight:600;">HeartFlow (HTFL)</td>
+          <td style="padding:14px 16px;color:var(--muted);">AI cardiac diagnostics (CAD/CCTA)</td>
+          <td style="padding:14px 16px;color:var(--muted);text-align:center;">Public · IPO Aug 2025</td>
+          <td style="padding:14px 16px;text-align:center;font-weight:700;color:var(--teal);font-family:'DM Mono',monospace;">$2.2B</td>
+          <td style="padding:14px 16px;text-align:center;color:var(--muted);">$364M</td>
+        </tr>
+        <tr style="background:rgba(68,188,248,0.03);border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:14px 16px;color:var(--white);font-weight:600;">Viz.ai</td>
+          <td style="padding:14px 16px;color:var(--muted);">AI disease detection &amp; care coordination</td>
+          <td style="padding:14px 16px;color:var(--muted);text-align:center;">Series D</td>
+          <td style="padding:14px 16px;text-align:center;font-weight:700;color:var(--teal);font-family:'DM Mono',monospace;">$1.2B</td>
+          <td style="padding:14px 16px;text-align:center;color:var(--muted);">$252M</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:14px 16px;color:var(--white);font-weight:600;">AliveCor</td>
+          <td style="padding:14px 16px;color:var(--muted);">AI ECG / wearable cardiac monitoring</td>
+          <td style="padding:14px 16px;color:var(--muted);text-align:center;">Series F</td>
+          <td style="padding:14px 16px;text-align:center;font-weight:700;color:var(--teal);font-family:'DM Mono',monospace;">~$300–400M</td>
+          <td style="padding:14px 16px;text-align:center;color:var(--muted);">$114M</td>
+        </tr>
+        <tr style="background:rgba(68,188,248,0.03);border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:14px 16px;color:var(--white);font-weight:600;">Cleerly</td>
+          <td style="padding:14px 16px;color:var(--muted);">AI coronary CT imaging</td>
+          <td style="padding:14px 16px;color:var(--muted);text-align:center;">Private</td>
+          <td style="padding:14px 16px;text-align:center;font-weight:700;color:var(--teal);font-family:'DM Mono',monospace;">~$500M</td>
+          <td style="padding:14px 16px;text-align:center;color:var(--muted);">$223M</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:14px 16px;color:var(--white);font-weight:600;">Abridge</td>
+          <td style="padding:14px 16px;color:var(--muted);">AI clinical documentation</td>
+          <td style="padding:14px 16px;color:var(--muted);text-align:center;">Series E</td>
+          <td style="padding:14px 16px;text-align:center;font-weight:700;color:var(--teal);font-family:'DM Mono',monospace;">$5B</td>
+          <td style="padding:14px 16px;text-align:center;color:var(--muted);">$300M</td>
+        </tr>
+        <tr style="background:rgba(68,188,248,0.03);border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:14px 16px;color:var(--white);font-weight:600;">OpenEvidence</td>
+          <td style="padding:14px 16px;color:var(--muted);">AI clinical search &amp; evidence</td>
+          <td style="padding:14px 16px;color:var(--muted);text-align:center;">Late Stage</td>
+          <td style="padding:14px 16px;text-align:center;font-weight:700;color:var(--teal);font-family:'DM Mono',monospace;">$12B</td>
+          <td style="padding:14px 16px;text-align:center;color:var(--muted);">$250M+</td>
+        </tr>
+        <tr style="background:rgba(68,188,248,0.06);border-top:2px solid rgba(68,188,248,0.3);">
+          <td style="padding:16px 16px;color:var(--teal);font-weight:700;">⭐ Cardio AI (Subject)</td>
+          <td style="padding:16px 16px;color:rgba(248,249,250,0.8);">Unified multi-modal cardiac AI platform</td>
+          <td style="padding:16px 16px;color:var(--muted);text-align:center;">Seed · Pre-Revenue</td>
+          <td style="padding:16px 16px;text-align:center;font-weight:700;color:#FC4C5C;font-family:'DM Mono',monospace;">$50M–$80M</td>
+          <td style="padding:16px 16px;text-align:center;color:var(--muted);">$5M</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Three Methodologies -->
+  <p class="section-label" style="margin-bottom:20px;">Three Valuation Methodologies</p>
+  <div class="phases-grid" style="margin-bottom:60px;">
+    <div class="phase-card">
+      <div class="phase-number">1</div>
+      <div class="phase-tag">Method 01 · ARR-Based</div>
+      <div class="phase-title">Revenue Multiple</div>
+      <div class="phase-focus">Applied to $25M Year 1 revenue target</div>
+      <ul class="phase-list">
+        <li>15x ARR → <strong style="color:var(--white);">$375M</strong> (conservative)</li>
+        <li>20x ARR → <strong style="color:var(--teal);">$500M</strong> (base case)</li>
+        <li>25x ARR → <strong style="color:#00C97A;">$625M</strong> (bull case)</li>
+        <li style="border:none;color:var(--teal);font-weight:600;">Range: $375M – $625M</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-number">2</div>
+      <div class="phase-tag">Method 02 · HeartFlow Anchor</div>
+      <div class="phase-title">Comparable Transaction</div>
+      <div class="phase-focus">Stage-adjusted vs. HeartFlow $2.2B IPO</div>
+      <ul class="phase-list">
+        <li>30% of HeartFlow → <strong style="color:var(--white);">$660M</strong></li>
+        <li>40% of HeartFlow → <strong style="color:var(--teal);">$880M</strong> (base)</li>
+        <li>50% of HeartFlow → <strong style="color:#00C97A;">$1.1B</strong> (if 510k filed)</li>
+        <li style="border:none;color:var(--teal);font-weight:600;">Range: $660M – $1.1B</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-number">3</div>
+      <div class="phase-tag">Method 03 · DCF</div>
+      <div class="phase-title">Discounted Cash Flow</div>
+      <div class="phase-focus">40% discount rate · 48% EBITDA margin</div>
+      <ul class="phase-list">
+        <li>PV of 5-yr cash flows → <strong style="color:var(--white);">~$470M</strong></li>
+        <li>Terminal value (10x Yr5) → <strong style="color:var(--white);">~$180M</strong></li>
+        <li>40% discount rate applied</li>
+        <li style="border:none;color:var(--teal);font-weight:600;">DCF Result: ~$650M</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- DCF Table -->
+  <p class="section-label" style="margin-bottom:20px;">DCF Model · 5-Year Projections (2027–2031)</p>
+  <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border);margin-bottom:60px;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead>
+        <tr style="background:#091929;">
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:left;padding:14px 16px;border-bottom:1px solid var(--border);">Year</th>
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:center;padding:14px 16px;border-bottom:1px solid var(--border);">Revenue</th>
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:center;padding:14px 16px;border-bottom:1px solid var(--border);">EBITDA (48%)</th>
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:center;padding:14px 16px;border-bottom:1px solid var(--border);">Discount (40%)</th>
+          <th style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-align:center;padding:14px 16px;border-bottom:1px solid var(--border);">Present Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:13px 16px;color:var(--white);font-weight:500;">2027 — Year 1</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);font-family:'DM Mono',monospace;">$25M</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);font-family:'DM Mono',monospace;">$11M</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);">0.71</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--teal);font-weight:600;font-family:'DM Mono',monospace;">$7.8M</td>
+        </tr>
+        <tr style="background:rgba(68,188,248,0.03);border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:13px 16px;color:var(--white);font-weight:500;">2028 — Year 2</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);font-family:'DM Mono',monospace;">$150M</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);font-family:'DM Mono',monospace;">$68M</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);">0.51</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--teal);font-weight:600;font-family:'DM Mono',monospace;">$34.7M</td>
+        </tr>
+        <tr style="border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:13px 16px;color:var(--white);font-weight:500;">2029 — Year 3</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);font-family:'DM Mono',monospace;">$600M</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);font-family:'DM Mono',monospace;">$288M</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);">0.36</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--teal);font-weight:600;font-family:'DM Mono',monospace;">$103.7M</td>
+        </tr>
+        <tr style="background:rgba(68,188,248,0.03);border-bottom:1px solid rgba(68,188,248,0.07);">
+          <td style="padding:13px 16px;color:var(--white);font-weight:500;">2030 — Year 4</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);font-family:'DM Mono',monospace;">$1.1B</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);font-family:'DM Mono',monospace;">$550M</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);">0.26</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--teal);font-weight:600;font-family:'DM Mono',monospace;">$143.0M</td>
+        </tr>
+        <tr style="border-bottom:2px solid rgba(68,188,248,0.2);">
+          <td style="padding:13px 16px;color:var(--white);font-weight:700;">2031 — Year 5</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--white);font-weight:700;font-family:'DM Mono',monospace;">$1.9B</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--white);font-weight:700;font-family:'DM Mono',monospace;">$950M</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--muted);">0.19</td>
+          <td style="padding:13px 16px;text-align:center;color:var(--teal);font-weight:700;font-family:'DM Mono',monospace;">$180.5M</td>
+        </tr>
+        <tr style="background:rgba(68,188,248,0.06);">
+          <td colspan="4" style="padding:14px 16px;color:var(--white);font-weight:600;">Sum of PV Cash Flows + Terminal Value (10x Yr5 EBITDA)</td>
+          <td style="padding:14px 16px;text-align:center;color:var(--teal);font-weight:700;font-size:15px;font-family:'DM Mono',monospace;">~$650M</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Premium & Discount Factors -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:60px;">
+    <div class="card">
+      <p class="section-label" style="margin-bottom:16px;">Premium Factors ↑</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(0,201,122,0.06);border-radius:8px;border-left:3px solid #00C97A;">
+          <span style="font-size:13px;color:var(--white);">Only unified multi-modal cardiac platform</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#00C97A;font-weight:600;white-space:nowrap;margin-left:12px;">+15–20%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(0,201,122,0.06);border-radius:8px;border-left:3px solid #00C97A;">
+          <span style="font-size:13px;color:var(--white);">Women's CVD — $500B untapped market</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#00C97A;font-weight:600;white-space:nowrap;margin-left:12px;">+10–15%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(0,201,122,0.06);border-radius:8px;border-left:3px solid #00C97A;">
+          <span style="font-size:13px;color:var(--white);">5 university medical centers + DatosX</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#00C97A;font-weight:600;white-space:nowrap;margin-left:12px;">+5–8%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(0,201,122,0.06);border-radius:8px;border-left:3px solid #00C97A;">
+          <span style="font-size:13px;color:var(--white);">Production AI: 89% echo, 91.37% Dice</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#00C97A;font-weight:600;white-space:nowrap;margin-left:12px;">+8–10%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(0,201,122,0.06);border-radius:8px;border-left:3px solid #00C97A;">
+          <span style="font-size:13px;color:var(--white);">5 LOIs + 380 early adopters identified</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#00C97A;font-weight:600;white-space:nowrap;margin-left:12px;">+5%</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <p class="section-label" style="margin-bottom:16px;color:#FC4C5C;">Discount Factors ↓</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(252,76,92,0.06);border-radius:8px;border-left:3px solid #FC4C5C;">
+          <span style="font-size:13px;color:var(--white);">Pre-FDA clearance · 510(k) pending</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#FC4C5C;font-weight:600;white-space:nowrap;margin-left:12px;">−15–20%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(252,76,92,0.06);border-radius:8px;border-left:3px solid #FC4C5C;">
+          <span style="font-size:13px;color:var(--white);">Pre-commercial revenue · no ARR yet</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#FC4C5C;font-weight:600;white-space:nowrap;margin-left:12px;">−10–15%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(252,76,92,0.06);border-radius:8px;border-left:3px solid #FC4C5C;">
+          <span style="font-size:13px;color:var(--white);">Seed stage vs. well-funded comps</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#FC4C5C;font-weight:600;white-space:nowrap;margin-left:12px;">−5–8%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(252,76,92,0.06);border-radius:8px;border-left:3px solid #FC4C5C;">
+          <span style="font-size:13px;color:var(--white);">Multi-product FDA regulatory risk</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#FC4C5C;font-weight:600;white-space:nowrap;margin-left:12px;">−5%</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(252,76,92,0.06);border-radius:8px;border-left:3px solid #FC4C5C;">
+          <span style="font-size:13px;color:var(--white);">Healthcare enterprise sales cycle 12–18mo</span>
+          <span style="font-family:'DM Mono',monospace;font-size:12px;color:#FC4C5C;font-weight:600;white-space:nowrap;margin-left:12px;">−3–5%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Value Creation Milestones -->
+  <p class="section-label" style="margin-bottom:20px;">Value Creation Milestones</p>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 01 · In Progress</div>
+      <div class="timeline-title">Complete Beta & Pilots</div>
+      <p class="timeline-desc">Real-world clinical performance data across diverse patient populations. <span style="color:#00C97A;font-weight:600;">+$20–$30M valuation impact</span></p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 02 · Near-term</div>
+      <div class="timeline-title">FDA 510(k) Submission Filed</div>
+      <p class="timeline-desc">Formal regulatory pathway established. Triggers re-rating by investors. <span style="color:#00C97A;font-weight:600;">+$50–$100M valuation impact</span></p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 03 · Post-launch</div>
+      <div class="timeline-title">First $1M ARR Established</div>
+      <p class="timeline-desc">Transitions from pre-revenue to revenue multiple pricing. <span style="color:#00C97A;font-weight:600;">+$100–$200M valuation impact</span></p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 04 · 12–18 months</div>
+      <div class="timeline-title">FDA 510(k) Clearance Received</div>
+      <p class="timeline-desc">Commercial deployment unlocked. Payer reimbursement pathway opens. <span style="color:#00C97A;font-weight:600;">+$150–$300M valuation impact</span></p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 05 · 18–24 months</div>
+      <div class="timeline-title">De Novo Approval — Women's CVD Platform</div>
+      <p class="timeline-desc">Category-defining regulatory approval. Zero competition in this category. <span style="color:var(--teal);font-weight:600;">+$200–$400M valuation impact</span></p>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-phase">Milestone 06 · Series B</div>
+      <div class="timeline-title">$25M ARR + 2 FDA Clearances</div>
+      <p class="timeline-desc">Breakout re-rating to HeartFlow comparable range. <span style="color:var(--teal);font-weight:600;">$800M – $1.2B total valuation</span></p>
+    </div>
+  </div>
+
+  <!-- Raise Strategy -->
+  <div style="margin-top:60px;">
+    <p class="section-label" style="margin-bottom:20px;">Recommended Raise Strategy</p>
+    <div class="cards-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">
+      <div class="card" style="border-color:rgba(68,188,248,0.3);">
+        <span class="card-tag">Seed+ / Bridge</span>
+        <div class="card-title">$3M – $5M</div>
+        <p class="card-desc" style="margin-bottom:12px;">Implied post-money: <strong style="color:var(--teal);">$50–$80M</strong> · Dilution: 6–10%</p>
+        <p class="card-desc">Complete pilots, FDA prep, core team expansion.</p>
+      </div>
+      <div class="card" style="border-color:rgba(11,143,191,0.5);">
+        <span class="card-tag" style="background:rgba(11,143,191,0.15);border-color:rgba(11,143,191,0.3);color:#0B8FBF;">Series A</span>
+        <div class="card-title">$15M – $25M</div>
+        <p class="card-desc" style="margin-bottom:12px;">Implied post-money: <strong style="color:#0B8FBF;">$150–$250M</strong> · Dilution: 10–15%</p>
+        <p class="card-desc">FDA submission, GTM launch, payer pipeline activation.</p>
+      </div>
+      <div class="card" style="border-color:rgba(0,201,122,0.4);">
+        <span class="card-tag" style="background:rgba(0,201,122,0.1);border-color:rgba(0,201,122,0.3);color:#00C97A;">Series A (Post-FDA)</span>
+        <div class="card-title">$30M – $50M</div>
+        <p class="card-desc" style="margin-bottom:12px;">Implied post-money: <strong style="color:#00C97A;">$400–$650M</strong> · Dilution: 8–12%</p>
+        <p class="card-desc">Scale sales, payer partnerships, international expansion.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Investor CTA -->
+  <div style="background:linear-gradient(135deg,rgba(10,39,68,0.8),rgba(13,46,82,0.9));border:1px solid var(--border);border-radius:16px;padding:40px;text-align:center;margin-top:60px;">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:12px;">Investor Relations</div>
+    <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:16px;">Interested in investing in Cardio AI?</div>
+    <p style="font-size:15px;color:var(--muted);max-width:560px;margin:0 auto 28px;">Contact our investor relations team to request our full financial model, due diligence package, and investor deck.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
+      <a href="/cdn-cgi/l/email-protection#40292e362533340023213224292f21292c2936256e232f2d" style="display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#0A2744;font-weight:700;font-size:14px;padding:12px 24px;border-radius:10px;text-decoration:none;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">✉️ <span class="__cf_email__" data-cfemail="e58c8b93809691a5868497818c8a848c898c9380cb868a88">[email&#160;protected]</span></a>
+      <a href="https://cardioailive.com/terms-of-service-2" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;background:rgba(68,188,248,0.12);border:1px solid rgba(68,188,248,0.3);color:var(--teal);font-weight:600;font-size:14px;padding:12px 24px;border-radius:10px;text-decoration:none;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">📊 Investor Relations →</a>
+    </div>
+    <p style="font-size:11px;color:rgba(136,153,170,0.5);margin-top:20px;">This valuation is based on publicly available market data as of March 2026. Not investment advice. Engage a licensed financial advisor for formal valuation opinion.</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">CARDIO AI</div>
+  <div class="footer-tagline">Heart Matters</div>
+
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:40px;margin-bottom:28px;">
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:10px;">Leadership</div>
+      <a href="/cdn-cgi/l/email-protection#d8acb7b6a1afbdb4b498bbb9aabcb1b7b9b1b4b1aebdf6bbb7b5" style="display:flex;align-items:center;gap:8px;color:#ffffff;text-decoration:none;font-size:13px;margin-bottom:6px;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+        <span style="font-size:14px;">✉️</span> <span class="__cf_email__" data-cfemail="11657e7f6866747d7d5172706375787e70787d7867743f727e7c">[email&#160;protected]</span>
+      </a>
+      <a href="/cdn-cgi/l/email-protection#92fce6f3fff3fcfcf3d2f1f3e0f6fbfdf3fbfefbe4f7bcf1fdff" style="display:flex;align-items:center;gap:8px;color:#ffffff;text-decoration:none;font-size:13px;margin-bottom:6px;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+        <span style="font-size:14px;">✉️</span> <span class="__cf_email__" data-cfemail="97f9e3f6faf6f9f9f6d7f4f6e5f3fef8f6fefbfee1f2b9f4f8fa">[email&#160;protected]</span>
+        <span style="font-size:11px;color:rgba(255,255,255,0.55);">· Dr. Tamanna Nahar</span>
+      </a>
+    </div>
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:10px;">Support & General</div>
+      <a href="/cdn-cgi/l/email-protection#50232520203f22241033312234393f31393c3926357e333f3d" style="display:flex;align-items:center;gap:8px;color:#ffffff;text-decoration:none;font-size:13px;margin-bottom:6px;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+        <span style="font-size:14px;">✉️</span> <span class="__cf_email__" data-cfemail="04777174746b767044676576606d6b656d686d72612a676b69">[email&#160;protected]</span>
+      </a>
+      <a href="tel:+16149678728" style="display:flex;align-items:center;gap:8px;color:#ffffff;text-decoration:none;font-size:13px;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+        <span style="font-size:14px;">📞</span> +1 614 967 8728
+      </a>
+    </div>
+  </div>
+
+  <div style="width:100%;height:1px;background:rgba(255,255,255,0.15);margin-bottom:20px;"></div>
+
+  <div style="margin-bottom: 24px;">
+    <a class="pill" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#ffffff;" href="https://www.google.com/maps/place/Columbus,+OH" target="_blank" rel="noopener">Columbus, Ohio</a>
+    <a class="pill" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#ffffff;" href="https://www.linkedin.com/in/sampson-kontomah-67973988/" target="_blank" rel="noopener">Founded by Sampson Kontomah</a>
+    <a class="pill" style="background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);color:#ffffff;" href="https://cardioailive.com" target="_blank" rel="noopener">cardioailive.com</a>
+  </div>
+  <div class="footer-meta">Validated Playbook · Confidential & Proprietary · December 2025</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function() {
+  'use strict';
+
+  // ── PROGRESS BAR ──
+  const progressBar = document.createElement('div');
+  progressBar.style.cssText = 'position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,#44BCF8,#0B8FBF);z-index:9999;transition:width 0.1s linear;box-shadow:0 0 8px rgba(68,188,248,0.5);pointer-events:none;';
+  document.body.prepend(progressBar);
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    progressBar.style.width = Math.min(pct, 100) + '%';
+  }, { passive: true });
+
+  // ── HELPERS ──
+  function closeAllMenus() {
+    document.querySelectorAll('.nav-item-dropdown').forEach(d => {
+      d.classList.remove('open');
+      const m = d.querySelector('.nav-sub-menu');
+      if (m) m.classList.remove('open');
+    });
+    const rm = document.getElementById('resourcesMenu');
+    const rb = document.getElementById('resourcesBtn');
+    if (rm) rm.classList.remove('open');
+    if (rb) rb.classList.remove('open');
+  }
+
+  function closeMobileDrawer() {
+    const md = document.getElementById('mobileDrawer');
+    const hb = document.getElementById('navHamburger');
+    if (md) md.classList.remove('open');
+    if (hb) hb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function scrollToSection(id) {
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ── NAV DROPDOWNS: click to open, click again to scroll ──
+  document.querySelectorAll('.nav-item-dropdown').forEach(dropdown => {
+    const btn = dropdown.querySelector('.nav-link-btn');
+    const menu = dropdown.querySelector('.nav-sub-menu');
+    if (!btn || !menu) return;
+
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const isOpen = dropdown.classList.contains('open');
+      closeAllMenus();
+      if (!isOpen) {
+        dropdown.classList.add('open');
+        menu.classList.add('open');
+      } else {
+        // already open — scroll to section on second click
+        const sec = btn.getAttribute('data-section');
+        if (sec) scrollToSection(sec);
+        closeMobileDrawer();
+      }
+    });
+
+    // keyboard navigation
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+      if (e.key === 'ArrowDown' && dropdown.classList.contains('open')) {
+        e.preventDefault();
+        menu.querySelector('.nsm-item')?.focus();
+      }
+    });
+
+    menu.addEventListener('keydown', e => {
+      const items = Array.from(menu.querySelectorAll('.nsm-item'));
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[Math.min(idx+1, items.length-1)]?.focus(); }
+      if (e.key === 'ArrowUp')   { e.preventDefault(); idx === 0 ? btn.focus() : items[Math.max(idx-1, 0)]?.focus(); }
+      if (e.key === 'Escape')    { dropdown.classList.remove('open'); menu.classList.remove('open'); btn.focus(); }
+    });
+  });
+
+  // ── RESOURCES BUTTON ──
+  const resourcesBtn = document.getElementById('resourcesBtn');
+  const resourcesMenu = document.getElementById('resourcesMenu');
+  if (resourcesBtn && resourcesMenu) {
+    resourcesBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      closeAllMenus();
+      const isOpen = resourcesMenu.classList.toggle('open');
+      resourcesBtn.classList.toggle('open', isOpen);
+    });
+  }
+
+  // ── CLOSE ON OUTSIDE CLICK ──
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.nav-item-dropdown') && !e.target.closest('.resources-dropdown')) {
+      closeAllMenus();
+    }
+  });
+
+  // ── ESCAPE KEY ──
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeAllMenus(); closeMobileDrawer(); }
+  });
+
+  // ── ACTIVE INDICATOR ──
+  const indicator = document.createElement('div');
+  indicator.className = 'nav-indicator';
+  const navLinksEl = document.querySelector('.nav-links');
+  if (navLinksEl) navLinksEl.appendChild(indicator);
+
+  const sections = Array.from(document.querySelectorAll('section[id]'));
+  const navBtns = Array.from(document.querySelectorAll('.nav-link-btn[data-section]'));
+
+  function updateActive() {
+    const scrollY = window.scrollY + 120;
+    let current = sections[0]?.id || '';
+    for (const s of sections) { if (s.offsetTop <= scrollY) current = s.id; }
+    let activeBtn = null;
+    navBtns.forEach(btn => {
+      const isActive = btn.getAttribute('data-section') === current;
+      btn.classList.toggle('active', isActive);
+      if (isActive) activeBtn = btn;
+    });
+    if (activeBtn && navLinksEl) {
+      const navRect = navLinksEl.getBoundingClientRect();
+      const btnRect = activeBtn.getBoundingClientRect();
+      indicator.style.left = (btnRect.left - navRect.left + navLinksEl.scrollLeft) + 'px';
+      indicator.style.width = btnRect.width + 'px';
+      indicator.style.opacity = '1';
+    } else {
+      indicator.style.opacity = '0';
+    }
+    if (activeBtn) activeBtn.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+  }
+
+  window.addEventListener('scroll', updateActive, { passive: true });
+  window.addEventListener('resize', updateActive, { passive: true });
+  setTimeout(updateActive, 100);
+
+  // ── MOBILE HAMBURGER ──
+  const hamburger = document.getElementById('navHamburger');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+
+  function buildMobileDrawer() {
+    if (!mobileDrawer) return;
+    const items = Array.from(document.querySelectorAll('.nav-item-dropdown'));
+    let html = '';
+    items.forEach(item => {
+      const btn = item.querySelector('.nav-link-btn');
+      const section = btn?.getAttribute('data-section') || '';
+      const label = btn?.textContent?.replace('▾','').trim() || '';
+      const subLinks = Array.from(item.querySelectorAll('.nsm-item'));
+      html += `<div class="mobile-nav-item">
+        <button class="mobile-nav-btn" data-section="${section}">
+          ${label} <span class="mobile-caret">▾</span>
+        </button>
+        <div class="mobile-sub-links">
+          ${subLinks.map(l => `<a class="mobile-sub-link" href="${l.href||'#'}" ${l.target?'target="'+l.target+'"':''} rel="noopener">${l.innerHTML}</a>`).join('')}
+        </div>
+      </div>`;
+    });
+    mobileDrawer.innerHTML = html;
+
+    mobileDrawer.querySelectorAll('.mobile-nav-btn[data-section]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sec = btn.getAttribute('data-section');
+        const subLinks = btn.nextElementSibling;
+        const isExpanded = btn.classList.contains('expanded');
+        mobileDrawer.querySelectorAll('.mobile-nav-btn').forEach(b => { b.classList.remove('expanded'); b.nextElementSibling?.classList.remove('open'); });
+        if (!isExpanded) { btn.classList.add('expanded'); subLinks?.classList.add('open'); }
+        else {
+          closeMobileDrawer();
+          scrollToSection(sec);
+        }
+      });
+    });
+  }
+
+  if (hamburger && mobileDrawer) {
+    buildMobileDrawer();
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+      if (isOpen) closeAllMenus();
+    });
+  }
+
+  // ── NAV LOGO → scroll to top ──
+  document.querySelector('.nav-logo')?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // ── SCROLL FADE-IN ──
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        fadeObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.card, .team-card, .traction-box, .phase-card, .timeline-item').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(22px)';
+    el.style.transition = `opacity 0.55s ease ${(i % 6) * 0.07}s, transform 0.55s ease ${(i % 6) * 0.07}s`;
+    fadeObserver.observe(el);
+  });
+
+  // ── HERO COUNTERS ──
+  const animateCounters = () => {
+    document.querySelectorAll('.hero-stat-value').forEach(el => {
+      const raw = el.textContent.trim();
+      const hasDollar = raw.startsWith('$');
+      const hasBillion = raw.endsWith('B');
+      const isFloat = raw.replace(/[$B]/g,'').includes('.');
+      const target = parseFloat(raw.replace(/[$B]/g,''));
+      if (isNaN(target)) return;
+      let startTime = null;
+      const step = ts => {
+        if (!startTime) startTime = ts;
+        const p = Math.min((ts - startTime) / 1800, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = `${hasDollar?'$':''}${isFloat ? (eased*target).toFixed(1) : Math.floor(eased*target)}${hasBillion?'B':''}`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  };
+
+  const heroEl = document.querySelector('.hero');
+  if (heroEl) {
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) { animateCounters(); entries[0].target._obs?.disconnect(); }
+    }, { threshold: 0.25 }).observe(heroEl);
+  }
+
+})();
+</script>
+
+</body>
+</html>
